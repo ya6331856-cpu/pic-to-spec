@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PDFToExcelTool from "@/components/PDFToExcelTool";
+import PdfToExcelGuide from "@/components/PdfToExcelGuide";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function Page() {
         ]}
       />
       <PDFToExcelTool />
+      <PdfToExcelGuide />
     </>
   );
 }
