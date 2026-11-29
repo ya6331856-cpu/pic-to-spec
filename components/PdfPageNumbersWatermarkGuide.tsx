@@ -27,7 +27,7 @@ export default function PdfPageNumbersWatermarkGuide() {
 
       <h2>How numbering works</h2>
       <p>Numbering starts at 1 for the first page in the selected range, not necessarily at that page’s original PDF page number. For example, if you select pages 8–12, the labels will be 1 through 5 (or the equivalent chosen format). “Page 1 of 5” and “1 / 5” use the selected range’s count as the total.</p>
-      <p>The number is placed at the bottom centre with a fixed small text size and a margin based on page height. There is no control for top/bottom placement, left/right alignment, font size, custom starting number, Roman numerals, or section-specific numbering. Existing page content is not automatically shifted to make room, so check that the number does not cover important text.</p>
+      <p>The number is drawn in the built-in Helvetica font at a fixed 9-point size, using the selected color at 92% opacity. Its bottom margin is calculated from the page height and kept between 14 and 24 PDF points. There is no control for top/bottom placement, left/right alignment, font size, custom starting number, Roman numerals, or section-specific numbering. Existing page content is not automatically shifted to make room, so check that the number does not cover important text.</p>
 
       <h2>Choosing a useful watermark</h2>
       <p>Common labels include DRAFT, SAMPLE, CONFIDENTIAL, REVIEW COPY, or an organization’s name, provided you have the right to use it. A watermark is a visible annotation, not encryption or access control. Anyone with the PDF may still copy, screenshot, or remove marks using other software.</p>
@@ -37,7 +37,7 @@ export default function PdfPageNumbersWatermarkGuide() {
         <li><strong>Test a sample:</strong> page sizes and orientations vary. Inspect portrait, landscape, and unusually small pages.</li>
         <li><strong>Use accurate labels:</strong> do not mark a document “confidential” unless that status is appropriate.</li>
       </ul>
-      <p>The selected opacity is applied to the watermark text. The watermark is rotated diagonally and positioned around the page centre; placement is not manually adjustable.</p>
+      <p>The selected opacity is applied to the watermark text. Initial settings are the text “CONFIDENTIAL”, 42 points, 18% opacity and grey (#777777); you can change these before creating the PDF. The watermark is rotated diagonally and positioned around the page centre; placement is not manually adjustable. The text validator accepts printable basic-English/ASCII characters only, so accented letters, non-Latin scripts and emoji are not supported. Long labels can be scaled below the chosen size to fit the page, and extremely long labels may be rejected.</p>
 
       <h2>When this tool is useful—and when it is not</h2>
       <ul>
