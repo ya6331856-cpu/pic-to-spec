@@ -120,10 +120,10 @@ export default function PDFMergerGuide() {
         <section key={section.title}>
           <h2>{section.title}</h2>
           {"body" in section && <p>{section.body}</p>}
-          {"steps" in section && (
+          {"steps" in section && section.steps && (
             <ol>{section.steps.map((item) => <li key={item}>{item}</li>)}</ol>
           )}
-          {"bullets" in section && (
+          {"bullets" in section && section.bullets && (
             <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>
           )}
         </section>
