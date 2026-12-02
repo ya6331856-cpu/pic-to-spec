@@ -138,7 +138,7 @@ export default function JsonFormatterGuide() {
             <thead><tr><th>Valid JSON</th><th>Not valid standard JSON</th></tr></thead>
             <tbody>
               <tr>
-                <td><code>{"{&quot;name&quot;:&quot;Asha&quot;}"}</code></td>
+                <td><code>{'{"name":"Asha"}'}</code></td>
                 <td><code>{"{'name':'Asha'}"}</code> — single quotes</td>
               </tr>
               <tr>
@@ -146,20 +146,20 @@ export default function JsonFormatterGuide() {
                 <td><code>{"[1, 2, 3,]"}</code> — trailing comma</td>
               </tr>
               <tr>
-                <td><code>{"{&quot;count&quot;: 3}"}</code></td>
+                <td><code>{'{"count": 3}'}</code></td>
                 <td><code>{"{count: 3}"}</code> — unquoted property name</td>
               </tr>
               <tr>
-                <td><code>{"{&quot;enabled&quot;: true}"}</code></td>
-                <td><code>{"{&quot;enabled&quot;: True}"}</code> — use lowercase true/false</td>
+                <td><code>{'{"enabled": true}'}</code></td>
+                <td><code>{'{"enabled": True}'}</code> — use lowercase true/false</td>
               </tr>
               <tr>
-                <td><code>{"{&quot;note&quot;: null}"}</code></td>
-                <td><code>{"{&quot;note&quot;: undefined}"}</code> — undefined is not a JSON value</td>
+                <td><code>{'{"note": null}'}</code></td>
+                <td><code>{'{"note": undefined}'}</code> — undefined is not a JSON value</td>
               </tr>
               <tr>
-                <td><code>{"{&quot;items&quot;: []}"}</code></td>
-                <td><code>{"{/* comment */ &quot;items&quot;: []}"}</code> — comments are not part of JSON syntax</td>
+                <td><code>{'{"items": []}'}</code></td>
+                <td><code>{'{/* comment */ "items": []}'}</code> — comments are not part of JSON syntax</td>
               </tr>
             </tbody>
           </table>
