@@ -7,8 +7,8 @@ export default function JsonToXmlGuide() {
         JSON and XML both represent structured information, but they use different data models.
         This converter turns valid JSON into an XML document in your browser. JSON object
         properties become child elements, nested objects become nested elements, and array
-        entries are written as repeated item elements. You can choose the document's root
-        element before converting.
+        entries become repeated item elements at the current parent level. The source array
+        property name is omitted. You can choose a root element for object and primitive input.
       </p>
       <p>
         Paste JSON into the input editor, set a root element such as <code>root</code> or
@@ -56,7 +56,7 @@ export default function JsonToXmlGuide() {
         <ol>
           <li>Paste a valid JSON object, array, string, number, boolean or null value into the input editor. You can also start with the built-in sample.</li>
           <li>Choose the XML root element in the <strong>XML root element</strong> field. It starts as <code>root</code>; you can use a name such as <code>catalog</code> or <code>response</code>. This wrapper is used for object and primitive input. A top-level JSON array is written as item elements without that wrapper in the current implementation.</li>
-          <li>Select <strong>Convert to XML</strong>. The converter parses the JSON and builds an XML declaration plus the selected root element.</li>
+          <li>Select <strong>Convert to XML</strong>. The converter parses the JSON and builds an XML declaration. Object and primitive inputs are wrapped in the selected root element; a top-level array is emitted directly as item elements.</li>
           <li>Read the output and check how nested objects, arrays, empty values and property names have been represented.</li>
           <li>Select <strong>Copy output</strong> to copy the XML, or <strong>Download file</strong> to save <code>formatted.xml</code>.</li>
           <li>Use <strong>Load sample</strong> to restore the example, then edit the input and convert again when needed.</li>
@@ -77,11 +77,12 @@ export default function JsonToXmlGuide() {
         <h3>Example JSON input</h3>
         <pre><code>{'{\n  "person": {\n    "name": "Alex",\n    "active": true,\n    "skills": ["HTML", "CSS"]\n  }\n}'}</code></pre>
         <h3>XML output</h3>
-        <pre><code>{'<?xml version="1.0" encoding="UTF-8"?>\n<root>\n  <person>\n    <name>Alex</name>\n    <active>true</active>\n    <skills>\n      <item>HTML</item>\n      <item>CSS</item>\n    </skills>\n  </person>\n</root>'}</code></pre>
+        <pre><code>{'<?xml version="1.0" encoding="UTF-8"?>\\n<root>\\n  <person>\\n    <name>Alex</name>\\n    <active>true</active>\\n    <item>HTML</item>\\n    <item>CSS</item>\\n  </person>\\n</root>'}</code></pre>
         <p>
           The top-level <code>person</code> property becomes a child of <code>root</code>.
-          The <code>skills</code> array becomes two sibling <code>item</code> elements.
-          The boolean value is written as the text <code>true</code>. If you change the root
+          The two <code>item</code> elements are emitted from the <code>skills</code> array,
+          but the source property name <code>skills</code> is not included in the XML. The
+          boolean value is written as the text <code>true</code>. If you change the root
           field to <code>response</code>, the outer tags become
           <code>&lt;response&gt;</code> and <code>&lt;/response&gt;</code>; the JSON content
           inside remains the same.
