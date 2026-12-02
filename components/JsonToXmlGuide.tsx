@@ -139,7 +139,7 @@ export default function JsonToXmlGuide() {
               <tr>
                 <td>Top-level array</td>
                 <td><code>&lt;item&gt;...&lt;/item&gt;\n&lt;item&gt;...&lt;/item&gt;</code></td>
-                <td>The array is emitted as item elements directly. The selected root name is validated but is not used as a wrapper.</td>
+                <td>The array is emitted as root-level item elements. With multiple entries there are multiple document elements, so the output is not well-formed XML. The selected root name is not used as a wrapper.</td>
               </tr>
             </tbody>
           </table>
@@ -221,7 +221,7 @@ export default function JsonToXmlGuide() {
           <li><strong>No XML attributes:</strong> JSON properties are rendered as child elements. There is no attribute-mapping editor.</li>
           <li><strong>Array property names are lost:</strong> array values become repeated <code>item</code> elements at the current parent level. The source key (for example, <code>products</code>) is not written as a wrapper element.</li>
           <li><strong>No configurable array item tag:</strong> all array entries use the generic element name <code>item</code>.</li>
-          <li><strong>Top-level array has no root wrapper:</strong> the selected root name is validated but the array renderer emits only the item elements.</li>
+          <li><strong>Top-level array has no root wrapper:</strong> the selected root name is validated but the array renderer emits only the item elements. With multiple entries this creates multiple document-level elements, which is not well-formed XML. An empty array creates no document element.</li>
           <li><strong>Restricted element names:</strong> the current name check supports a simple ASCII subset. Colons, spaces, leading numbers and many Unicode name characters are rejected.</li>
           <li><strong>No XML schema generation or validation:</strong> the tool does not create an XSD, validate against an XSD, or check application-specific required fields.</li>
           <li><strong>Namespace handling:</strong> it does not create namespace declarations or interpret namespace URIs. Colons are not accepted in root or property names.</li>
@@ -269,6 +269,10 @@ export default function JsonToXmlGuide() {
         <div className="faq">
           <h3>How are JSON arrays converted to XML?</h3>
           <p>Each array entry becomes a repeated element named item, preserving the array order. The converter does not let you rename that item tag, and it omits the array property's key.</p>
+        </div>
+        <div className="faq">
+          <h3>Can I convert a top-level JSON array?</h3>
+          <p>The converter emits top-level array entries as sibling item elements and does not wrap them in the selected root tag. If there are multiple entries, the result has multiple document-level elements and is not well-formed XML. To produce a single root element, place the array inside a JSON object before converting; the array property name will still be omitted.</p>
         </div>
         <div className="faq">
           <h3>Does the converter turn JSON properties into XML attributes?</h3>
