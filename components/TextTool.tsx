@@ -403,7 +403,7 @@ export default function TextTool({ kind }: { kind: Kind }) {
         Your text is processed in this browser. Do not paste passwords, API keys or other secrets into shared or public devices.
       </p>
 
-      {kind === "case-converter" ? null : (
+      {kind === "case-converter" || kind === "json-formatter" ? null : (
         <section className="tool-content">
           <h2>How to use {config[kind].title.toLowerCase()}</h2>
           <p>{config[kind].desc} The tool runs locally in your browser, so the text you enter is not sent to a PicToSpec processing server.</p>
@@ -425,7 +425,7 @@ export default function TextTool({ kind }: { kind: Kind }) {
         </section>
       )}
 
-      {kind === "case-converter" ? null : (
+      {kind === "case-converter" || kind === "json-formatter" ? null : (
         <section className="tool-content">
           <h3>Related text tools</h3>
           <ul>
