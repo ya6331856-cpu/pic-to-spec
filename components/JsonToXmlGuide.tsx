@@ -43,11 +43,11 @@ export default function JsonToXmlGuide() {
           instructions.
         </p>
         <p>
-          PicToSpec uses an element-based conversion. Each object property becomes an XML child
-          element with the same property name. A nested object becomes a parent element containing
-          its own child elements. An array becomes a sequence of elements named
-          <code>item</code>. Strings, numbers and booleans become text content, while
-          <code>null</code> becomes an empty element value.
+          PicToSpec uses an element-based conversion. Each object property becomes an XML child element with the same property name. A nested
+          object becomes a parent element containing its own child elements. An array becomes
+          repeated elements named <code>item</code> at the current parent level; its JSON property
+          name is omitted rather than represented by a wrapper element. Strings, numbers and
+          booleans become text content, while <code>null</code> becomes an empty element value.
         </p>
       </section>
 
@@ -55,7 +55,7 @@ export default function JsonToXmlGuide() {
         <h2>How to convert JSON to XML online</h2>
         <ol>
           <li>Paste a valid JSON object, array, string, number, boolean or null value into the input editor. You can also start with the built-in sample.</li>
-          <li>Choose the XML root element in the <strong>XML root element</strong> field. It starts as <code>root</code>; you can use a name such as <code>catalog</code> or <code>response</code>.</li>
+          <li>Choose the XML root element in the <strong>XML root element</strong> field. It starts as <code>root</code>; you can use a name such as <code>catalog</code> or <code>response</code>. This wrapper is used for object and primitive input. A top-level JSON array is written as item elements without that wrapper in the current implementation.</li>
           <li>Select <strong>Convert to XML</strong>. The converter parses the JSON and builds an XML declaration plus the selected root element.</li>
           <li>Read the output and check how nested objects, arrays, empty values and property names have been represented.</li>
           <li>Select <strong>Copy output</strong> to copy the XML, or <strong>Download file</strong> to save <code>formatted.xml</code>.</li>
@@ -111,9 +111,9 @@ export default function JsonToXmlGuide() {
                 <td>Each object property is recursively written as a nested child element.</td>
               </tr>
               <tr>
-                <td>Array</td>
+                <td>Array property</td>
                 <td><code>&lt;item&gt;one&lt;/item&gt;&lt;item&gt;two&lt;/item&gt;</code></td>
-                <td>Every entry uses the same <code>item</code> tag, in the array's original order.</td>
+                <td>Entries use the generic <code>item</code> tag at the current parent level. The source array property name is omitted.</td>
               </tr>
               <tr>
                 <td>String</td>
@@ -137,8 +137,8 @@ export default function JsonToXmlGuide() {
               </tr>
               <tr>
                 <td>Top-level array</td>
-                <td><code>&lt;root&gt;&lt;item&gt;...&lt;/item&gt;&lt;/root&gt;</code></td>
-                <td>The selected root element wraps the repeated item elements.</td>
+                <td><code>&lt;item&gt;...&lt;/item&gt;\n&lt;item&gt;...&lt;/item&gt;</code></td>
+                <td>The array is emitted as item elements directly. The selected root name is validated but is not used as a wrapper.</td>
               </tr>
             </tbody>
           </table>
@@ -147,9 +147,10 @@ export default function JsonToXmlGuide() {
         <p>
           Array entries are not assigned a tag based on their value or a separate schema. For
           example, a JSON property named <code>products</code> that contains an array is converted
-          to a <code>products</code> parent element with repeated <code>item</code> children.
-          If a receiving API requires <code>product</code> rather than <code>item</code>, you must
-          adapt the output or use a mapping designed for that API.
+          to repeated <code>item</code> elements at the current parent level. There is no
+          <code>products</code> wrapper, so the source key is lost in the XML output. If a receiving
+          API requires <code>product</code> or a named collection wrapper, adapt the output or use
+          a mapping designed for that API.
         </p>
         <h3>JSON properties do not become XML attributes</h3>
         <p>
@@ -163,10 +164,11 @@ export default function JsonToXmlGuide() {
       <section id="xml-root-and-element-names">
         <h2>Choosing a root element and valid XML element names</h2>
         <p>
-          The root element is the outer wrapper around the converted value. The default is
-          <code>root</code>, but you can replace it with a meaningful name such as
-          <code>catalog</code>, <code>request</code> or <code>response</code>. The converter
-          checks the root name before generating XML.
+          For JSON objects and primitive values, the root element is the outer wrapper around the
+          converted value. The default is <code>root</code>, but you can replace it with a
+          meaningful name such as <code>catalog</code>, <code>request</code> or <code>response</code>.
+          The converter checks the root name before generating XML. A top-level array is a special
+          case: its items are emitted directly, so the selected root name is not used as a wrapper.
         </p>
         <p>
           Property names are also used as XML element names. This implementation accepts names
@@ -216,7 +218,9 @@ export default function JsonToXmlGuide() {
         <h2>Limitations to check before using the XML output</h2>
         <ul>
           <li><strong>No XML attributes:</strong> JSON properties are rendered as child elements. There is no attribute-mapping editor.</li>
-          <li><strong>Generic array tags:</strong> all array entries use the element name <code>item</code>. The converter does not let you choose a different item tag for each array.</li>
+          <li><strong>Array property names are lost:</strong> array values become repeated <code>item</code> elements at the current parent level. The source key (for example, <code>products</code>) is not written as a wrapper element.</li>
+          <li><strong>No configurable array item tag:</strong> all array entries use the generic element name <code>item</code>.</li>
+          <li><strong>Top-level array has no root wrapper:</strong> the selected root name is validated but the array renderer emits only the item elements.</li>
           <li><strong>Restricted element names:</strong> the current name check supports a simple ASCII subset. Colons, spaces, leading numbers and many Unicode name characters are rejected.</li>
           <li><strong>No XML schema generation or validation:</strong> the tool does not create an XSD, validate against an XSD, or check application-specific required fields.</li>
           <li><strong>Namespace handling:</strong> it does not create namespace declarations or interpret namespace URIs. Colons are not accepted in root or property names.</li>
@@ -263,7 +267,7 @@ export default function JsonToXmlGuide() {
         </div>
         <div className="faq">
           <h3>How are JSON arrays converted to XML?</h3>
-          <p>Each array entry becomes a repeated element named item, preserving the array order. The converter does not let you rename that item tag.</p>
+          <p>Each array entry becomes a repeated element named item, preserving the array order. The converter does not let you rename that item tag, and it omits the array property's key.</p>
         </div>
         <div className="faq">
           <h3>Does the converter turn JSON properties into XML attributes?</h3>
