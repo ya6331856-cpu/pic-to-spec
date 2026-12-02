@@ -1,6 +1,6 @@
 export default function XmlToJsonGuide() {
   return (
-    <section className="seo-page tool-content xml-to-json-guide" aria-label="XML to JSON converter guide">
+    <section className="seo-page tool-content tool-seo-content xml-to-json-guide" aria-label="XML to JSON converter guide">
       <p className="kicker">XML TO JSON CONVERTER GUIDE</p>
       <h2>Convert XML into readable, structured JSON</h2>
       <p className="lead">
@@ -91,7 +91,7 @@ export default function XmlToJsonGuide() {
           The converter wraps the converted content in an object named after the XML root
           element. Within each element, the following rules are used:
         </p>
-        <div className="xml-json-table-wrap">
+        <div className="uuid-table-wrap">
           <table>
             <thead>
               <tr><th>XML feature</th><th>JSON representation</th><th>Example</th></tr>
