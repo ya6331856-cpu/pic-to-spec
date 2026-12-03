@@ -172,10 +172,10 @@ export const examPhotoGuides: ExamPhotoGuide[] = [
     shortName: "SSC Steno LDEC 2026",
     title: "SSC Stenographer LDEC 2026 Photo and Signature Rules",
     cycle: "SSC Stenographer Grade ‘C’ Limited Departmental Competitive Examination 2026",
-    noticeScope: "SSC notice dated November 26, 2026, for the Stenographer Grade ‘C’ Limited Departmental Competitive Examination 2026.",
+    noticeScope: "SSC official notice for the Stenographer Grade ‘C’ Limited Departmental Competitive Examination 2026. The notice lists online applications from November 17 to December 8, 2026, and includes the linked candidate upload instructions.",
     updated: "December 4, 2026",
     intro: "The cited SSC 2026 notice describes a live photograph capture and a separate scanned signature upload. It gives a specific file-size and physical-size requirement for the signature. This page keeps that notice-specific example separate from other SSC examinations.",
-    importantNote: "SSC conducts different examinations and issues separate notices. The live-photo and signature instructions summarised here are from the Stenographer Grade ‘C’ Limited Departmental Competitive Examination 2026 notice dated November 26, 2026. Always check the notice for your own SSC examination.",
+    importantNote: "SSC conducts different examinations and issues separate notices. The live-photo and signature instructions summarised here are tied to the Stenographer Grade ‘C’ Limited Departmental Competitive Examination 2026 notice and its candidate upload instructions. Always check the notice for your own SSC examination.",
     photo: [
       { item: "Photo submission method", requirement: "Capture a live photograph using the application camera flow", notes: "Use good lighting and a plain background; keep the camera at eye level and look straight at it." },
       { item: "Appearance", requirement: "Face fully visible inside the on-screen outline", notes: "The notice says not to wear a cap, mask, glasses/spectacles or earphones and not to photograph an existing printed photo." },
@@ -208,7 +208,7 @@ export const examPhotoGuides: ExamPhotoGuide[] = [
       { question: "Are these rules the same for every SSC exam?", answer: "No. This reference is tied to one SSC notice dated November 26, 2026. Check the notice for your exact SSC exam and recruitment cycle." }
     ],
     sources: [
-      { label: "SSC Stenographer Grade ‘C’ LDEC 2026 official notice (November 26, 2026)", href: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_dept_26112026.pdf" },
+      { label: "SSC Stenographer Grade ‘C’ LDEC 2026 official notice and candidate upload instructions", href: "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_dept_26112026.pdf" },
       { label: "Staff Selection Commission official website", href: "https://ssc.gov.in/" }
     ]
   }
