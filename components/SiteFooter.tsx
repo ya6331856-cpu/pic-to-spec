@@ -41,6 +41,7 @@ export default function SiteFooter() {
           <h2>About</h2>
           <a href="/about">About PicToSpec</a>
           <a href="/resources">Guides &amp; resources</a>
+          <a href="/exam-photo-signature-guides">Exam photo &amp; signature guides</a>
           <a href="/privacy">Privacy policy</a>
           <a href="/terms">Terms of use</a>
           <a href="mailto:ya6331856@gmail.com">Contact</a>
