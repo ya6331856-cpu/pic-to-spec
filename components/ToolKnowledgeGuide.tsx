@@ -416,6 +416,40 @@ const guides: Record<string, Guide> = {
     ],
     related: [{ label: "JSON to YAML Converter", href: "/json-to-yaml-converter" }, { label: "JSON Validator", href: "/json-validator" }, { label: "XML Formatter", href: "/xml-formatter" }]
   },
+  "svg-to-png-converter": {
+    title: "SVG to PNG or JPG: rasterize vector artwork safely",
+    intro: "SVG is a vector image format described with XML-based markup. Rasterizing it to PNG or JPG creates a pixel image that can be used in applications that do not accept SVG. This tool converts pasted SVG markup in your browser after applying a safety filter.",
+    sections: [
+      { heading: "What the converter does", paragraphs: ["Paste SVG markup, choose PNG or JPG and convert it to a raster image download. The converter checks the SVG source with a safety routine before it creates an image blob and draws it onto a browser canvas.", "The output is no longer a scalable vector document. PNG is suitable when you want to retain transparent pixels; JPG is a raster photo format and does not support transparency."] },
+      { heading: "How to convert SVG", steps: ["Open the original SVG file in a text editor or design tool and copy its markup.", "Paste the complete SVG source into the input field, including its root svg element and viewBox or dimensions.", "Choose PNG or JPG as the output format.", "Select Convert and download, then open the result to check the artwork and its edges.", "Use the raster output only where a pixel image is required; keep the original SVG for future scaling and edits."] },
+      { heading: "Why some SVG files are rejected", bullets: ["SVG can contain scripts, embedded HTML and references to external resources; the safety filter rejects active or externally linked content.", "Complex filters, fonts or unsupported features may render differently from a full design application.", "An SVG without useful dimensions or a viewBox may not rasterize as expected.", "The browser creates a raster canvas; output resolution depends on source dimensions and the converter's canvas sizing behaviour."] },
+      { heading: "Choosing PNG or JPG", paragraphs: ["Choose PNG for logos, icons, text-heavy graphics or artwork that needs transparency and sharp edges. Choose JPG only when a solid background and lossy compression are acceptable.", "Rasterization does not preserve SVG paths, layers or editability. Keep the original vector file if you may need to recolour or resize the design later."] }
+    ],
+    faqs: [
+      { question: "Can I upload an SVG file directly?", answer: "The current tool accepts pasted SVG markup. Copy the markup from the SVG file into the input field." },
+      { question: "Why was my SVG blocked?", answer: "SVG markup can contain active scripts, embedded HTML or links to external resources. The safety filter rejects those patterns before rendering." },
+      { question: "Is PNG or JPG better for a logo?", answer: "PNG is usually the better raster choice for logos with transparency or sharp edges. Keep SVG as the master file when you need scalable vector artwork." },
+      { question: "Does the conversion run on a server?", answer: "The SVG is filtered and rasterized in your browser. The source markup is not uploaded to a PicToSpec image-processing server." }
+    ],
+    related: [{ label: "ICO & Favicon Generator", href: "/favicon-generator" }, { label: "Image Converter", href: "/image-converter" }, { label: "Image Color Picker", href: "/image-color-picker" }]
+  },
+  "favicon-generator": {
+    title: "Favicon Generator: create a PNG-backed ICO file",
+    intro: "A favicon is a small site icon shown in browser tabs, bookmarks and other browser interfaces. This tool creates a single 256 × 256 PNG-backed ICO entry from an uploaded image. It is a useful starting asset, not a complete multi-size favicon package.",
+    sections: [
+      { heading: "What the generator creates", paragraphs: ["Upload a JPG, PNG or WebP image and the tool fits it inside a 256 × 256 transparent canvas. It keeps the full image visible rather than cropping it to a square, then packages the PNG pixels as a Windows-compatible ICO file.", "The current output is one 256-pixel PNG-backed ICO entry. For wider website compatibility, also publish separate 16 × 16, 32 × 32 and 48 × 48 PNG icons and configure the relevant link tags in your page head."] },
+      { heading: "How to generate a favicon", steps: ["Prepare a clear square logo or symbol with enough resolution and simple details.", "Upload a JPG, PNG or WebP image smaller than 25 MB.", "Review the preview and make sure fitting the image within a square does not make it too small.", "Select Generate favicon.ico and download the file.", "Keep the ICO at your website root or another chosen public path, and configure the correct icon links in your website metadata."] },
+      { heading: "Design tips for small icons", bullets: ["Prefer a simple symbol that remains recognizable at small sizes.", "Avoid tiny text, thin details and busy backgrounds.", "Use enough contrast between the icon and the browser surface.", "Check the favicon at 16 × 16 and 32 × 32 sizes; details visible in a large preview may disappear at tab size.", "Keep a source logo so you can generate dedicated sizes later."] },
+      { heading: "ICO file versus favicon package", paragraphs: ["An ICO file can contain multiple image entries at different dimensions, but this tool currently creates a single 256 × 256 PNG-backed entry. A production website can publish a set of PNG assets and an ICO fallback, then reference them using appropriate icon elements in the document head.", "After publishing, test the icon on the live site and allow for browser caching. A favicon may not update immediately in every browser."] }
+    ],
+    faqs: [
+      { question: "Does this create 16, 32 and 48 pixel icons automatically?", answer: "No. The current generator creates one 256 × 256 PNG-backed ICO entry. Create separate 16, 32 and 48 pixel PNG assets for broader compatibility." },
+      { question: "Does the tool crop my image into a square?", answer: "No. It fits the full image inside a 256 × 256 transparent canvas, so a landscape or portrait source may have transparent space around it." },
+      { question: "Can I use a JPG as a favicon source?", answer: "Yes. JPG, PNG and WebP are accepted. The tool converts the fitted canvas to PNG-backed ICO." },
+      { question: "Why does my browser still show the old favicon?", answer: "Browsers cache favicon files. Check that the published URL and page metadata point to the new asset, then refresh or clear the relevant browser cache." }
+    ],
+    related: [{ label: "SVG to PNG / JPG Converter", href: "/svg-to-png-converter" }, { label: "Image Converter", href: "/image-converter" }, { label: "Meta Tag Generator", href: "/meta-tag-generator" }]
+  },
 };
 
 export default function ToolKnowledgeGuide({ tool }: { tool: keyof typeof guides }) {
