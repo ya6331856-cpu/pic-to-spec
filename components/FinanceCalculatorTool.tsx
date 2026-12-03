@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import ToolSearch from "@/components/ToolSearch";
+import CountrySelector from "@/components/CountrySelector";
 import { useCountrySettings } from "@/components/CountrySelector";
 import { calculateSIP, calculateFixedDeposit, calculateRecurringDeposit, calculateProfit, calculateHourlyRate, calculateInterest } from "@/lib/finance-calculators.mjs";
 
@@ -48,10 +49,10 @@ export default function FinanceCalculatorTool({kind}:{kind:Kind}) {
     <h1 style={{fontSize:"clamp(30px,6vw,44px)",letterSpacing:-1.2,margin:"10px 0"}}>{titles[kind]}</h1>
     <p style={{color:"#46556b",lineHeight:1.7,maxWidth:760}}>{descriptions[kind]}</p>
     <section style={{marginTop:22,padding:20,border:"1px solid #e0e9e3",borderRadius:16,background:kind==="profit"?"#17372b":"#fff",boxShadow:"0 8px 28px rgba(20,60,40,.05)"}}>
-      <div style={{display:"flex",flexWrap:"wrap",gap:12,alignItems:"end",marginBottom:18}}>
+      <div style={{display:"grid",gap:10,marginBottom:18}}><CountrySelector /><div style={{display:"flex",flexWrap:"wrap",gap:12,alignItems:"end"}}>
         <div style={{display:"grid",gap:4,fontWeight:700,color:kind==="profit"?"#fff":"#24372e"}}><span>Selected currency</span><strong>{country.currency}</strong><small style={{fontWeight:500,opacity:.75}}>Based on the country setting above. No exchange-rate conversion is applied.</small></div>
         {kind==="fd-rd"&&<label style={{display:"grid",gap:7,fontWeight:700,color:"#24372e"}}>Deposit type<select value={mode} onChange={e=>{setMode(e.target.value as "fd"|"rd");setResult(null);}} style={inputStyle}><option value="fd">Fixed Deposit (FD)</option><option value="rd">Recurring Deposit (RD)</option></select></label>}
-      </div>
+      </div></div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:14}}>
         {kind==="profit"?<>{field("Cost price", "cost")}{field("Selling price", "selling")}</>:kind==="freelance"?<>{field("Target monthly take-home income","monthlyIncome")}{field("Monthly business expenses","expenses")}{field("Billable hours per week","hours")}{field("Estimated tax rate (%)","tax")}</>:<>{field(kind==="fd-rd"&&mode==="rd"?"Monthly deposit amount":"Investment / deposit amount","amount")}{field("Expected annual rate (%)","rate")}{field("Duration (years)","years")}</>}
         {(kind==="interest"||(kind==="fd-rd"&&mode==="fd"))&&<label style={{display:"grid",gap:7,fontWeight:700,color:"#24372e"}}>Compounding frequency<select value={values.frequency} onChange={e=>set("frequency",e.target.value)} style={inputStyle}><option value="1">Yearly</option><option value="2">Half-yearly</option><option value="4">Quarterly</option><option value="12">Monthly</option><option value="365">Daily</option></select></label>}
