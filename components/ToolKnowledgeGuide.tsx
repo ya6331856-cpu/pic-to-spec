@@ -290,7 +290,7 @@ const guides: Record<string, Guide> = {
       { question: "Where should robots.txt be uploaded?", answer: "It belongs at the root of the relevant hostname, for example https://example.com/robots.txt. A file inside a subfolder does not control the entire host." }
     ],
     related: [{ label: "Meta Tag Generator", href: "/meta-tag-generator" }, { label: "Guides & resources", href: "/resources" }, { label: "URL Parser", href: "/url-parser" }]
-  }
+  },
   "html-entities": {
     title: "HTML Entity Encoder and Decoder: escape special characters",
     intro: "HTML entities represent reserved characters using a named or numeric reference. Encoding text helps display characters such as angle brackets and ampersands as text rather than markup; decoding turns entity references back into readable characters.",
