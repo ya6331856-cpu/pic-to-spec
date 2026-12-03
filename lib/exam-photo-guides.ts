@@ -169,8 +169,8 @@ export const examPhotoGuides: ExamPhotoGuide[] = [
   },
   {
     slug: "ssc-photo-signature-size",
-    shortName: "SSC 2026 example",
-    title: "SSC 2026 Photo and Signature Upload Requirements",
+    shortName: "SSC Steno LDEC 2026",
+    title: "SSC Stenographer LDEC 2026 Photo and Signature Rules",
     cycle: "SSC Stenographer Grade ‘C’ Limited Departmental Competitive Examination 2026",
     noticeScope: "SSC notice dated November 26, 2026, for the Stenographer Grade ‘C’ Limited Departmental Competitive Examination 2026.",
     updated: "December 4, 2026",
