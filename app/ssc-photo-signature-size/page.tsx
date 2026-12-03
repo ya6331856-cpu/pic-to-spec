@@ -4,7 +4,7 @@ import { getExamPhotoGuide } from "@/lib/exam-photo-guides";
 
 export const metadata: Metadata = {
   title: "SSC Stenographer LDEC 2026 Photo & Signature Rules",
-  description: "Check the November 26, 2026 SSC Stenographer Grade C LDEC notice for live-photo instructions and the JPG signature file-size and dimension rules.",
+  description: "Check the SSC Stenographer Grade C LDEC 2026 notice for live-photo instructions and the JPG signature file-size and dimension rules.",
   alternates: { canonical: "/ssc-photo-signature-size" },
   openGraph: {
     title: "SSC Stenographer 2026 Photo & Signature Rules | PicToSpec",
