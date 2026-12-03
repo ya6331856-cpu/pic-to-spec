@@ -37,7 +37,7 @@ export default function AgeCalculatorGuide() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <main className="seo-page">
+      <section className="seo-page">
         <nav aria-label="Breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">Age Calculator</span>
         </nav>
@@ -301,7 +301,7 @@ export default function AgeCalculatorGuide() {
           date-of-birth and age cut-off requirements with the organisation that will use the
           information.
         </p>
-      </main>
+      </section>
     </>
   );
 }
