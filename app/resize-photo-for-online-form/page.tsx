@@ -3,14 +3,14 @@ import ImageWorkspace from "@/components/ImageWorkspace";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Resize Photo for Online Forms – Custom Pixel Size Tool",
+  title: "Free Photo Resizer for Online Forms – Pixel Sizes",
   description:
-    "Resize a JPG, PNG or WebP photo for an online application. Set custom pixel dimensions, preserve proportions or use exact dimensions, then download the result free.",
+    "Resize a JPG, PNG or WebP photo to application pixel dimensions in your browser. Free, no sign-up; preserve proportions and check the portal file-size rules.",
   alternates: { canonical: "/resize-photo-for-online-form" },
   openGraph: {
-    title: "Resize Photo for Online Forms | PicToSpec",
+    title: "Free Photo Resizer for Online Forms | PicToSpec",
     description:
-      "Set the pixel dimensions required by an online form and download a resized photo. Check aspect ratio and file-size rules before submitting.",
+      "Set the pixel dimensions required by an online form in your browser. Check aspect ratio and file-size rules before submitting.",
     type: "website",
     url: "https://pictospec.com/resize-photo-for-online-form",
   },
