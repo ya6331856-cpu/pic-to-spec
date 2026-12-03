@@ -403,7 +403,7 @@ export default function TextTool({ kind }: { kind: Kind }) {
         Your text is processed in this browser. Do not paste passwords, API keys or other secrets into shared or public devices.
       </p>
 
-      {kind === "case-converter" ? null : (
+      {kind === "case-converter" || kind === "json-formatter" ? null : (
         <section className="tool-content">
           <h2>How to use {config[kind].title.toLowerCase()}</h2>
           <p>{config[kind].desc} The tool runs locally in your browser, so the text you enter is not sent to a PicToSpec processing server.</p>
@@ -425,26 +425,20 @@ export default function TextTool({ kind }: { kind: Kind }) {
         </section>
       )}
 
-      {kind === "case-converter" ? null : (
+      {kind === "case-converter" || kind === "json-formatter" ? null : (
         <section className="tool-content">
           <h3>Related text tools</h3>
           <ul>
-            {(kind === "json-formatter"
+            {(kind === "word-counter"
               ? [
-                  { label: "JSON Validator", href: "/json-validator" },
-                  { label: "JSON Diff Tool", href: "/json-diff" },
-                  { label: "JSON to CSV Converter", href: "/json-to-csv-converter" },
+                  { label: "Text Case Converter", href: "/case-converter" },
+                  { label: "Typing Speed Test", href: "/typing-speed-test" },
                 ]
-              : kind === "word-counter"
-                ? [
-                    { label: "Text Case Converter", href: "/case-converter" },
-                    { label: "Typing Speed Test", href: "/typing-speed-test" },
-                  ]
-                : [
-                    { label: "URL Encoder and Decoder", href: "/url-encoder-decoder" },
-                    { label: "CSV to JSON Converter", href: "/csv-json-converter" },
-                    { label: "JSON Formatter", href: "/json-formatter" },
-                  ]
+              : [
+                  { label: "URL Encoder and Decoder", href: "/url-encoder-decoder" },
+                  { label: "CSV to JSON Converter", href: "/csv-json-converter" },
+                  { label: "JSON Formatter", href: "/json-formatter" },
+                ]
             ).map(link => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}
           </ul>
         </section>
