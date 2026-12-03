@@ -126,7 +126,7 @@ export default function AgeCalculatorGuide() {
             from the previous month. If that makes the month difference negative, it borrows one
             year and adds twelve months.
           </p>
-          <pre><code>{"years = current year - birth year\\nmonths = current month - birth month\\ndays = current day - birth day\\n\\nif days < 0:\\n  months = months - 1\\n  days = days + days in previous calendar month\\n\\nif months < 0:\\n  years = years - 1\\n  months = months + 12"}</code></pre>
+          <pre><code>{"years = current year - birth year\nmonths = current month - birth month\ndays = current day - birth day\n\nif days < 0:\n  months = months - 1\n  days = days + days in previous calendar month\n\nif months < 0:\n  years = years - 1\n  months = months + 12"}</code></pre>
           <p>
             This is calendar arithmetic. It does not assume that every month has 30 days or that
             every year has 365 days. The number of days used in the borrowing step comes from the
@@ -279,7 +279,6 @@ export default function AgeCalculatorGuide() {
             <li><a href="/percentage-calculator">Percentage Calculator</a> — calculate a percentage from two numeric values.</li>
             <li><a href="/emi-calculator">EMI Calculator</a> — estimate a monthly loan payment from amount, rate and tenure.</li>
             <li><a href="/unit-converter">Unit Converter</a> — convert supported measurement units.</li>
-            <li><a href="/date-calculator">Date Calculator</a> — check the site for a date-difference calculator if one is published.</li>
           </ul>
           <p className="note">
             Related links are for other calculations. They do not change the age result or replace
