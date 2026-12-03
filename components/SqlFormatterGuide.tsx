@@ -1,5 +1,3 @@
-"use client";
-
 export default function SqlFormatterGuide() {
   return (
     <article className="tool-content" aria-label="SQL Formatter complete guide">
