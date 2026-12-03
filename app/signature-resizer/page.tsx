@@ -3,14 +3,14 @@ import ImageWorkspace from "@/components/ImageWorkspace";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Resize Signature Online – Signature Image Resizer",
+  title: "Free Signature Resizer for Online Forms | PicToSpec",
   description:
-    "Resize a scanned signature image to custom pixel dimensions for an online form. Start with a 400 × 150 pixel canvas, then match the portal's exact requirements.",
+    "Resize a scanned signature to custom pixel dimensions in your browser. Free, no sign-up; check the exact portal format, dimensions and KB rules.",
   alternates: { canonical: "/signature-resizer" },
   openGraph: {
-    title: "Resize Signature Image Online | PicToSpec",
+    title: "Free Signature Resizer for Online Forms | PicToSpec",
     description:
-      "Resize a scanned signature to custom pixel dimensions for an online form. Check the portal's image size, format and file-size rules before submitting.",
+      "Resize a signature image in your browser for an online form. Check the exact pixel, format and file-size rules before submitting.",
     type: "website",
     url: "https://pictospec.com/signature-resizer",
   },
