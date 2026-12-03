@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import ImageWorkspace from "@/components/ImageWorkspace";
 import ToolStructuredData from "@/components/ToolStructuredData";
 export const metadata: Metadata = {
-  title: "Compress Image to 50KB, 100KB or Any Size Online",
-  description: "Compress an image to 50KB, 100KB or a custom maximum size online. Reduce JPG, PNG and WebP photos in your browser for forms and uploads.",
+  title: "Free Image Compressor to 50KB, 100KB or Custom Size",
+  description: "Try to compress JPG, PNG or WebP images to a maximum KB size in your browser. Free and no sign-up; the achievable size depends on the image and format.",
   alternates: { canonical: "/compress-image-to-50kb" },
   openGraph: {
-    title: "Compress Image to 50KB or 100KB | PicToSpec",
-    description: "Prepare an image for online forms with private, browser-based compression.",
+    title: "Free Image Compressor to 50KB or 100KB | PicToSpec",
+    description: "Reduce image file size in your browser for online forms. Free to use with no sign-up.",
     type: "website",
     url: "https://pictospec.com/compress-image-to-50kb",
   },
