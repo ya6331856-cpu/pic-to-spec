@@ -291,6 +291,131 @@ const guides: Record<string, Guide> = {
     ],
     related: [{ label: "Meta Tag Generator", href: "/meta-tag-generator" }, { label: "Guides & resources", href: "/resources" }, { label: "URL Parser", href: "/url-parser" }]
   }
+  "html-entities": {
+    title: "HTML Entity Encoder and Decoder: escape special characters",
+    intro: "HTML entities represent reserved characters using a named or numeric reference. Encoding text helps display characters such as angle brackets and ampersands as text rather than markup; decoding turns entity references back into readable characters.",
+    sections: [
+      { heading: "What encoding and decoding do", paragraphs: ["Encode converts special characters in your input into HTML entity references. Decode uses the browser HTML parser to read entity references and return the decoded text content. The tool handles text; it does not sanitize a complete untrusted HTML document for safe publication.", "Common examples include ampersand as &amp;, less-than as &lt;, greater-than as &gt;, double quote as &quot; and apostrophe as &#39;."] },
+      { heading: "How to use the tool", steps: ["Choose Encode HTML when you want special characters represented as entities.", "Choose Decode HTML when your text already contains entity references.", "Paste the text into the input area.", "Review the result carefully, especially when it contains markup-like text.", "Copy the result and use it in the correct HTML text context."] },
+      { heading: "Important security context", bullets: ["HTML entity encoding is context-specific; text-node encoding is not the same as safe insertion into an HTML attribute, JavaScript string or URL.", "Encoding does not replace output escaping in a templating framework.", "Decoding untrusted content can reveal markup characters; do not insert decoded text as executable HTML without sanitization.", "Keep URL, CSS, JavaScript and HTML contexts separate when handling untrusted input."] }
+    ],
+    faqs: [
+      { question: "Does encoding HTML entities make a website secure?", answer: "No. It is one context-specific output-escaping step. Use a trusted templating framework and the correct escaping or sanitization method for the context." },
+      { question: "Why does an ampersand need encoding?", answer: "An ampersand introduces a character reference in HTML. In ordinary text, it should be represented safely when it could be interpreted as the start of an entity." },
+      { question: "Does the decoder execute HTML?", answer: "No. The tool reads text content from a parsed document; it does not run scripts. Still, review decoded output before placing it in a live page." }
+    ],
+    related: [{ label: "HTML Formatter", href: "/html-formatter" }, { label: "HTML to Markdown", href: "/html-to-markdown-converter" }, { label: "URL Encoder / Decoder", href: "/url-encoder-decoder" }]
+  },
+  "timestamp": {
+    title: "Unix Timestamp Converter: seconds, milliseconds and UTC",
+    intro: "A Unix timestamp represents elapsed time from the Unix epoch, 1970-01-01 00:00:00 UTC. This converter accepts a numeric timestamp in seconds or milliseconds and displays the corresponding date and time in UTC.",
+    sections: [
+      { heading: "Seconds and milliseconds", paragraphs: ["Many Unix timestamps are expressed in seconds, while JavaScript Date values and many APIs use milliseconds. A seconds value is roughly ten digits for current dates; a milliseconds value is roughly thirteen digits. The unit selector is important because the same number interpreted in different units represents a very different date.", "The tool returns an ISO-style UTC value. UTC is not the same as your device's local time zone."] },
+      { heading: "How to convert a timestamp", steps: ["Copy the numeric timestamp from the API, log or database.", "Choose Seconds or Milliseconds to match the source system.", "Read the converted UTC date and time.", "Check the source documentation to confirm the unit and whether fractional values are allowed.", "Convert to local time separately when you need to display the value to a user in a particular region."] },
+      { heading: "Common mistakes", bullets: ["Treating milliseconds as seconds can produce a date far outside the intended range.", "Forgetting that Unix time is based on UTC can create an apparent time-zone offset.", "Confusing a timestamp with a formatted date string.", "Assuming every system handles leap seconds or sub-millisecond precision identically."] }
+    ],
+    faqs: [
+      { question: "What is the Unix epoch?", answer: "It is 1970-01-01 00:00:00 UTC, the reference point from which Unix time is commonly counted." },
+      { question: "How can I tell seconds from milliseconds?", answer: "Current timestamps are commonly around ten digits in seconds or thirteen digits in milliseconds, but check the source system instead of relying only on digit count." },
+      { question: "Why is the result different from my local clock?", answer: "The output is UTC. Your local time may be ahead of or behind UTC depending on the time zone and daylight-saving rules." },
+      { question: "Does this tool read my computer time?", answer: "The converter reads the timestamp you enter. The page may also display the current Unix time from your device clock as a reference." }
+    ],
+    related: [{ label: "URL Parser", href: "/url-parser" }, { label: "JSON Formatter", href: "/json-formatter" }, { label: "Cron Expression Generator", href: "/cron-expression-generator" }]
+  },
+  "slug": {
+    title: "URL Slug Generator: create readable and consistent page paths",
+    intro: "A URL slug is the readable path segment that often follows a website domain. A good slug helps people understand what a page is about, but a slug alone does not make a page useful or guarantee search rankings.",
+    sections: [
+      { heading: "How this generator transforms text", paragraphs: ["The tool normalizes Unicode text, removes combining accent marks, converts ampersands to the word and, replaces groups of non-letter/non-number characters with a separator, and trims repeated separators from the ends. You can choose lowercase output and hyphen or underscore separators.", "The current generator keeps Latin letters and numbers. Some scripts and language-specific characters may not be preserved by this ASCII-focused transformation. Review non-English titles manually."] },
+      { heading: "How to generate a slug", steps: ["Enter the page title or phrase.", "Choose lowercase output when you want consistent lowercase URLs.", "Select hyphens or underscores as the separator.", "Review the generated slug for missing words, unexpected character removal and meaning.", "Before changing a live URL, set up an appropriate redirect from the old URL and update internal links and canonical tags."] },
+      { heading: "Slug quality checklist", bullets: ["Keep the path readable and specific to the page.", "Remove filler words only when the result remains clear.", "Avoid repeated keywords and unnecessary dates.", "Use a stable slug when a page is already published and linked.", "Do not rely on the slug to describe content that the page does not actually provide."] }
+    ],
+    faqs: [
+      { question: "Do URL slugs improve SEO?", answer: "Readable URLs can help people understand a page, but a slug alone does not guarantee rankings. Page quality, relevance, links and many other signals matter." },
+      { question: "Should I use hyphens or underscores?", answer: "Hyphens are commonly used to separate words in readable web URLs. Choose a consistent site-wide convention." },
+      { question: "Can I change an existing URL slug?", answer: "You can, but changing a live URL can break links. Add a suitable permanent redirect, update internal links and check canonical and sitemap references." },
+      { question: "Why are some non-English letters removed?", answer: "This generator currently creates Latin-letter-and-number slugs. Review output for languages and scripts that need a Unicode or transliteration strategy." }
+    ],
+    related: [{ label: "URL Parser", href: "/url-parser" }, { label: "URL Encoder / Decoder", href: "/url-encoder-decoder" }, { label: "Meta Tag Generator", href: "/meta-tag-generator" }]
+  },
+  "lorem": {
+    title: "Lorem Ipsum Generator: placeholder text for layout testing",
+    intro: "Lorem Ipsum is conventional placeholder text used to test the appearance of a layout before final copy is ready. It is not real product information, user research or publishable page content.",
+    sections: [
+      { heading: "What this generator creates", paragraphs: ["Choose whether you want a number of paragraphs or a specific number of words. The generator builds text from a repeating sample sentence and varies paragraph lengths slightly.", "The output is deterministic placeholder copy, not a random language model and not meaningful writing. Use it to test spacing, typography and text flow only."] },
+      { heading: "How to use it", steps: ["Choose Paragraphs or Words.", "Enter the required count within the tool's available range.", "Review the generated text in the result area.", "Copy it into a draft layout or prototype.", "Replace placeholder text with accurate final copy before publishing."] },
+      { heading: "Good and bad uses", bullets: ["Good: checking whether card layouts, content columns and headings work with realistic text volume.", "Good: testing line wrapping and paragraph spacing in a prototype.", "Bad: publishing Lorem Ipsum as final page content.", "Bad: using placeholder copy to satisfy search engine content requirements.", "Bad: evaluating conversion messaging or user comprehension with meaningless words."] }
+    ],
+    faqs: [
+      { question: "Is Lorem Ipsum real Latin content for my website?", answer: "It is conventional placeholder text and should not be treated as final editorial content." },
+      { question: "Can I generate an exact number of words?", answer: "The tool provides a word-count mode with a bounded number of words. Review the resulting count before using it in a test." },
+      { question: "Will placeholder content help SEO?", answer: "No. Replace it with original, useful content that accurately describes the page and helps visitors complete their task." }
+    ],
+    related: [{ label: "Word Counter", href: "/word-counter" }, { label: "Markdown Previewer", href: "/markdown-preview" }, { label: "Text Compare", href: "/text-compare" }]
+  },
+  "line-sorter": {
+    title: "Text Line Sorter: alphabetic and numeric ordering",
+    intro: "A line sorter rearranges each line of plain text into ascending or descending order. This tool offers A-to-Z and Z-to-A sorting, with an option to ignore letter case while comparing lines.",
+    sections: [
+      { heading: "How sorting works", paragraphs: ["The input is treated as a list of lines. The selected order determines whether the lines are returned in ascending or descending comparison order. The ignore-case option changes letter-case comparison; it does not turn the list into a numeric spreadsheet sort.", "If your list contains mixed numbers, dates or identifiers, check the expected comparison order. Text sorting can place values differently from a natural-number or date-aware sort."] },
+      { heading: "How to sort lines", steps: ["Paste one item per line.", "Choose ascending or descending order.", "Enable Ignore letter case if uppercase and lowercase should be compared without case distinctions.", "Review the sorted output, especially when values contain numbers, punctuation or mixed scripts.", "Copy the result into your document or data-cleaning workflow."] },
+      { heading: "When to use a different sort", bullets: ["Use a spreadsheet for multi-column records where rows must stay together.", "Use a numeric sort for values such as 2, 10 and 100 when natural numeric order matters.", "Use a date-aware sort for timestamps and formatted dates.", "Keep a copy of the original when line order carries meaning."] }
+    ],
+    faqs: [
+      { question: "Does it sort numbers numerically?", answer: "The tool sorts text lines. Text comparison may not match numeric order for values such as 2 and 10. Use a numeric-aware tool for numerical data." },
+      { question: "Does ignore case change the original text?", answer: "The option controls comparison. It is not a request to convert every line to lowercase." },
+      { question: "Can I sort CSV rows with this tool?", answer: "Use a CSV-aware spreadsheet or CSV tool when columns belong together. A line sorter treats each line as plain text and does not understand row/column structure." }
+    ],
+    related: [{ label: "Duplicate Line Remover", href: "/duplicate-line-remover" }, { label: "Text Line Reverser", href: "/text-line-reverser" }, { label: "CSV Cleaner", href: "/csv-cleaner" }]
+  },
+  "duplicate-lines": {
+    title: "Duplicate Line Remover: compare text lines and keep unique entries",
+    intro: "A duplicate-line remover scans a list of text lines and removes repeated entries. This tool can optionally ignore letter case, trim surrounding spaces and remove empty lines so you can choose what counts as a duplicate.",
+    sections: [
+      { heading: "What counts as a duplicate", paragraphs: ["By default, the tool offers controls to treat uppercase/lowercase versions as duplicates, trim spaces around each line and remove empty lines. These options change how lines are compared and which lines remain.", "The cleaner keeps the first occurrence and removes later duplicates. If line order matters, remember that the first matching line is the one retained."] },
+      { heading: "How to remove duplicates", steps: ["Paste one entry per line.", "Choose whether uppercase and lowercase variants count as the same entry.", "Choose whether to trim spaces around each line.", "Choose whether empty lines should be removed.", "Review the result and compare it with the original before copying."] },
+      { heading: "Data-quality tips", bullets: ["Normalize punctuation and spelling separately when those differences should count as duplicates.", "For email addresses, IDs or account codes, use the correct case-sensitivity rule for that data.", "Use a CSV-aware deduplication tool when duplicates must be detected across selected columns rather than whole lines.", "Keep a source copy if you may need to restore removed entries."] }
+    ],
+    faqs: [
+      { question: "Does it keep the first duplicate?", answer: "Yes. The tool retains the first occurrence and removes later matching lines." },
+      { question: "Can I make the comparison case-insensitive?", answer: "Yes. Enable the option that treats uppercase and lowercase as duplicates." },
+      { question: "Does it remove blank lines automatically?", answer: "Only when the Remove empty lines option is enabled." },
+      { question: "Can it deduplicate spreadsheet rows?", answer: "It works with whole text lines. For structured CSV data, use a CSV-aware tool that can compare selected columns." }
+    ],
+    related: [{ label: "Text Line Sorter", href: "/text-line-sorter" }, { label: "Text Compare", href: "/text-compare" }, { label: "CSV Cleaner", href: "/csv-cleaner" }]
+  },
+  "line-reverser": {
+    title: "Text Line Reverser: reverse list order without rewriting each line",
+    intro: "A line reverser changes the order of lines in a text block. It is useful for lists, logs and simple pasted text when you want the last line to appear first while preserving the content of each line.",
+    sections: [
+      { heading: "How line reversal works", paragraphs: ["The tool treats the input as a sequence of lines and reverses that sequence. It does not sort the lines alphabetically, reverse the characters in a line or interpret CSV columns.", "The relative text inside each line is intended to remain as it was. If the input contains blank lines, review how they appear in the output."] },
+      { heading: "How to reverse lines", steps: ["Paste the text block into the input area, with one item per line.", "Review the output area after the order is reversed.", "Check the first and last entries to confirm the direction is what you expected.", "Copy the reversed text and paste it into the target document."] },
+      { heading: "When this is not the right tool", bullets: ["To reverse characters within words, use a character-reversal function instead.", "To sort lines, use the Text Line Sorter.", "To reverse structured spreadsheet rows, use a spreadsheet or CSV-aware tool.", "Do not reverse log files or chronological records unless you know the intended order."] }
+    ],
+    faqs: [
+      { question: "Does it reverse the letters in each line?", answer: "No. It reverses the order of lines, not the characters inside each line." },
+      { question: "Does it sort the text?", answer: "No. Reversing keeps the existing order but reads it from bottom to top. Sorting uses alphabetical or numeric comparison." },
+      { question: "Can I use it for CSV files?", answer: "It treats the input as plain text lines. Use a CSV-aware tool when records contain quoted line breaks or structured columns." }
+    ],
+    related: [{ label: "Text Line Sorter", href: "/text-line-sorter" }, { label: "Duplicate Line Remover", href: "/duplicate-line-remover" }, { label: "Text Compare", href: "/text-compare" }]
+  },
+  "yaml-validator": {
+    title: "YAML Validator: indentation, quoting and schema checks",
+    intro: "YAML is a whitespace-sensitive data serialization format used for configuration files and structured data. This PicToSpec checker looks for a limited set of common syntax mistakes; it is not a complete YAML 1.2 parser or an application-specific schema validator.",
+    sections: [
+      { heading: "What this checker looks for", paragraphs: ["The current checker focuses on common indentation and mapping issues, including tabs, unclosed quotes and duplicate mapping keys in supported patterns. It reports potential issues in the text you enter.", "A clean result means the checker did not find the issues it knows how to detect. It does not prove that every YAML feature is valid or that the application consuming the file will accept it."] },
+      { heading: "How to check a YAML file", steps: ["Paste YAML from the configuration file or load the example.", "Review every warning and compare it with the surrounding indentation and key/value structure.", "Use spaces rather than tab characters for indentation.", "Check quoted values, colons, list markers and nested mappings.", "Run the corrected file through a full YAML parser and the target application's validation tool before deployment."] },
+      { heading: "Common YAML pitfalls", bullets: ["Indentation determines nesting; child values must align consistently.", "Tabs should not be used for indentation.", "A colon followed by a space often separates a mapping key from its value.", "Strings that resemble booleans, numbers, dates or null may need explicit quotes.", "Repeated mapping keys are confusing and may be rejected or interpreted differently by parsers.", "Application schemas can require fields and types beyond YAML syntax."] },
+      { heading: "Validate for the target system", paragraphs: ["A file can be valid YAML and still be an invalid Kubernetes manifest, CI workflow, Docker Compose file or application configuration. Use the parser and schema supported by the specific application and version that will load the file."] }
+    ],
+    faqs: [
+      { question: "Does this check all YAML 1.2 syntax?", answer: "No. It is a lightweight checker for common issues such as indentation and duplicate mapping keys. Use a full YAML 1.2 parser for complete validation." },
+      { question: "Why does indentation matter in YAML?", answer: "Indentation represents nested structures such as mappings and lists. Inconsistent indentation can change the data structure or make the file invalid." },
+      { question: "Does valid YAML mean my Kubernetes file is valid?", answer: "No. Kubernetes also validates resource kinds, API versions, field names and values against its API schema." },
+      { question: "Can YAML use tabs?", answer: "YAML indentation should use spaces. Tabs used for indentation can make the document invalid or behave differently from what you intended." }
+    ],
+    related: [{ label: "JSON to YAML Converter", href: "/json-to-yaml-converter" }, { label: "JSON Validator", href: "/json-validator" }, { label: "XML Formatter", href: "/xml-formatter" }]
+  },
 };
 
 export default function ToolKnowledgeGuide({ tool }: { tool: keyof typeof guides }) {
