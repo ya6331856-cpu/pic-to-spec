@@ -49,7 +49,7 @@ if (errors.length === 0) {
         : path.join(appDir, route.slice(1), "page.tsx");
       if (!fs.existsSync(pageFile)) continue;
       const pageSource = fs.readFileSync(pageFile, "utf8");
-      const canonicalMatch = pageSource.match(/canonical\\s*:\\s*["\\x27]([^"\\x27]+)["\\x27]/);
+      const canonicalMatch = pageSource.match(/canonical\s*:\s*["']([^"']+)["']/);
       if (!canonicalMatch) {
         errors.push("Page missing self-referencing canonical metadata: " + route);
         continue;
