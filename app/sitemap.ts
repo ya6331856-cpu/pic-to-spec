@@ -4,7 +4,7 @@ const base = "https://pictospec.com";
 
 const tools = [
   "/resources", "/resources/image-format-guide", "/resources/json-csv-xml-guide", "/compress-image-to-50kb", "/resize-photo-for-online-form", "/signature-resizer",
-  "/jpg-to-webp", "/image-compressor", "/image-resizer", "/image-dpi-calculator", "/image-aspect-ratio-calculator", "/image-cropper", "/image-converter", "/svg-to-png-converter", "/favicon-generator", "/image-color-picker", "/image-color-palette-generator", "/image-transparency-checker", "/base64-image-converter",
+  "/jpg-to-webp", "/image-compressor", "/image-resizer", "/image-dpi-calculator", "/image-aspect-ratio-calculator", "/image-cropper", "/image-converter", "/svg-to-png-converter", "/favicon-generator", "/image-color-picker", "/image-color-palette-generator", "/image-transparency-checker", "/color-contrast-checker", "/base64-image-converter",
   "/bulk-image-renamer-watermark", "/exif-data-viewer-remover", "/image-blur-pixelate-tool",
   "/gst-calculator", "/emi-calculator", "/percentage-calculator", "/discount-calculator", "/age-calculator",
   "/sip-calculator", "/fd-rd-calculator", "/profit-margin-calculator", "/freelance-hourly-rate-calculator", "/simple-compound-interest-calculator",
