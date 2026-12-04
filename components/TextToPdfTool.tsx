@@ -36,6 +36,7 @@ export default function TextToPdfTool() {
           body * { visibility: hidden !important; }
           #text-pdf-print, #text-pdf-print * { visibility: visible !important; }
           #text-pdf-print {
+            display: block !important;
             position: absolute !important;
             left: 0 !important;
             top: 0 !important;
