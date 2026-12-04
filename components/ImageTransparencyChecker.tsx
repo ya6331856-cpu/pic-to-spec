@@ -36,6 +36,7 @@ export default function ImageTransparencyChecker() {
   async function inspect(file?: File) {
     setError("");
     setReport(null);
+    setPreviewUrl("");
     setCopied(false);
     if (!file) return;
     if (!["image/png", "image/webp"].includes(file.type)) {
