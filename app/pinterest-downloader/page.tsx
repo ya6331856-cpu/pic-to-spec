@@ -118,7 +118,6 @@ export default function PinterestDownloaderPage() {
         <h2>Related PicToSpec tools</h2>
         <ul>
           <li><a href="/image-converter">Image Converter</a></li>
-          <li><a href="/image-converter">Image Converter</a></li>
           <li><a href="/image-compressor">Image Compressor</a></li>
           <li><a href="/image-resizer">Image Resizer</a></li>
           <li><a href="/qr-code-generator">QR Code Generator</a></li>
