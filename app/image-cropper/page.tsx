@@ -3,22 +3,22 @@ import ImageWorkspace from "@/components/ImageWorkspace";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Image Cropper Online – Crop Photos by Pixel Size",
+  title: "Crop Image Online by Pixels – JPG, PNG & WebP",
   description:
-    "Crop JPG, PNG and WebP images by entering pixel coordinates for the area to keep. Set left, top, width and height, preview the crop and download it in your browser.",
+    "Crop a JPG, PNG or WebP image to an exact rectangular pixel area. Enter Left, Top, Width and Height to make square or custom crops; processing stays in your browser.",
   alternates: { canonical: "/image-cropper" },
   openGraph: {
-    title: "Free Online Image Cropper – Crop Images by Pixels | PicToSpec",
+    title: "Crop Image Online by Exact Pixels | PicToSpec",
     description:
-      "Choose an image and crop an exact rectangular area using pixel coordinates. Browser-based processing with JPG, PNG and WebP output.",
+      "Set pixel coordinates to crop JPG, PNG and WebP images into square or rectangular areas. Browser-based processing and downloadable output.",
     type: "website",
     url: "https://pictospec.com/image-cropper",
   },
   twitter: {
     card: "summary",
-    title: "Free Image Cropper Online | PicToSpec",
+    title: "Crop JPG, PNG & WebP Images by Pixels | PicToSpec",
     description:
-      "Crop JPG, PNG and WebP images using left, top, width and height pixel values.",
+      "Create an exact square or rectangular crop with Left, Top, Width and Height pixel values.",
   },
 };
 
@@ -54,6 +54,18 @@ const faqs = [
   [
     "Are my images uploaded to PicToSpec?",
     "Image cropping is performed locally in your browser in this version. The selected image is not sent to a PicToSpec image-processing server.",
+  ],
+  [
+    "Can I crop an image to 500 × 500 pixels?",
+    "Yes. Enter 500 for Width and 500 for Height, then set Left and Top to choose the square area to keep. The square must fit completely inside the original image; this tool does not automatically centre the subject.",
+  ],
+  [
+    "Can I crop an image by dragging a crop box or choosing a preset ratio?",
+    "No. This PicToSpec cropper uses numeric Left, Top, Width and Height pixel values. It does not currently provide a draggable crop frame, automatic face positioning or preset aspect-ratio buttons.",
+  ],
+  [
+    "Does cropping resize or stretch the selected area?",
+    "No. The crop output uses the Width and Height values you enter. It keeps those pixels from the selected source area rather than scaling the whole original image to new dimensions. Use the image resizer when you need to scale an image.",
   ],
   [
     "Why does the tool reject my crop values?",
@@ -125,6 +137,20 @@ export default function ImageCropperPage() {
           keep the subject and any important details inside the selected area.
         </p>
 
+        <h2>Crop an image to a square or exact pixel size</h2>
+        <p>
+          To make a square crop, enter the same pixel value for Width and Height, such as
+          500 × 500. Use Left and Top to move that square to the part of the picture you want
+          to keep. For a rectangular crop, enter different width and height values that match
+          the area you need. The crop is limited to the original image boundaries.
+        </p>
+        <p>
+          This is a coordinate-based cropper rather than a visual drag-to-select editor. It is
+          useful when you already know the source image dimensions and the exact pixel rectangle
+          required by a workflow. For a crop frame that you can move with a finger or mouse,
+          choose a dedicated visual editor instead.
+        </p>
+
         <h2>Crop versus resize: what is the difference?</h2>
         <p>
           Cropping removes the parts of an image outside the selected rectangle. Resizing changes
@@ -175,6 +201,7 @@ export default function ImageCropperPage() {
           <li><a href="/image-converter">Convert JPG, PNG and WebP images</a></li>
           <li><a href="/resize-photo-for-online-form">Prepare a photo for an online form</a></li>
           <li><a href="/signature-resizer">Resize a signature image</a></li>
+          <li><a href="/image-blur-pixelate-tool">Blur or pixelate part of an image</a></li>
         </ul>
         <p className="note">
           This tool uses numeric pixel coordinates rather than a visual drag-to-select crop box.
