@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PDFTool from "@/components/PDFTool";
 import ToolStructuredData from "@/components/ToolStructuredData";
+import ToolKnowledgeGuide from "@/components/ToolKnowledgeGuide";
 
 export const metadata: Metadata = {
   title: "Split PDF Pages Online Free – Extract PDF Page Range",
@@ -39,6 +40,7 @@ export default function Page() {
         ]}
       />
       <PDFTool kind="split" />
+      <ToolKnowledgeGuide tool="pdf-splitter" />
     </>
   );
 }
