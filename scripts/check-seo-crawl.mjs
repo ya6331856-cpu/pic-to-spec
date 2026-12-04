@@ -40,6 +40,26 @@ if (errors.length === 0) {
     const declared = new Set(["/", ...routeMatches]);
     const actual = new Set(walkPages(appDir));
     for (const route of actual) if (!declared.has(route)) errors.push("Page missing from sitemap: " + route);
+    // Every indexable page should declare its own canonical URL. A canonical
+    // inherited from the root layout would incorrectly point every tool page
+    // at the homepage, so validate the page source route by route.
+    for (const route of actual) {
+      const pageFile = route === "/"
+        ? path.join(appDir, "page.tsx")
+        : path.join(appDir, route.slice(1), "page.tsx");
+      if (!fs.existsSync(pageFile)) continue;
+      const pageSource = fs.readFileSync(pageFile, "utf8");
+      const canonicalMatch = pageSource.match(/canonical\\s*:\\s*["\\x27]([^"\\x27]+)["\\x27]/);
+      if (!canonicalMatch) {
+        errors.push("Page missing self-referencing canonical metadata: " + route);
+        continue;
+      }
+      let canonical = canonicalMatch[1];
+      if (canonical.startsWith(base)) canonical = canonical.slice(base.length) || "/";
+      if (canonical !== route) {
+        errors.push("Canonical URL does not match page route: " + route + " -> " + canonical);
+      }
+    }
     for (const route of declared) if (route !== "/" && !actual.has(route)) errors.push("Sitemap route does not exist: " + route);
     if (new Set(routeMatches).size !== routeMatches.length) errors.push("Sitemap contains duplicate route entries.");
   }
