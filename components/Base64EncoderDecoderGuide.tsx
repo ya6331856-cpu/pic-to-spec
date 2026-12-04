@@ -179,8 +179,7 @@ export default function Base64EncoderDecoderGuide() {
           </ol>
           <p>
             For a test, paste <code>SGVsbG8=</code> and select Decode from Base64. The result is
-            <code> Hello</code> without the leading space; the space inside the example sentence is
-            only punctuation spacing in this guide.
+            <code>Hello</code>.
           </p>
           <p>
             The decoder expects standard Base64 that represents UTF-8 text. It first decodes the
