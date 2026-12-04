@@ -449,8 +449,8 @@ const guides: Record<string, Guide> = {
       { question: "Why does my browser still show the old favicon?", answer: "Browsers cache favicon files. Check that the published URL and page metadata point to the new asset, then refresh or clear the relevant browser cache." }
     ],
     related: [{ label: "SVG to PNG / JPG Converter", href: "/svg-to-png-converter" }, { label: "Image Converter", href: "/image-converter" }, { label: "Meta Tag Generator", href: "/meta-tag-generator" }]
-  },,
-"csv-json-converter": {
+  },
+  "csv-json-converter": {
     title: "CSV to JSON and JSON to CSV Converter: practical data conversion guide",
     intro: "CSV and JSON are common ways to exchange structured data, but they represent information differently. CSV stores a table as rows and columns; JSON can represent arrays, objects and nested values. PicToSpec supports both directions in the browser. Use the CSV to JSON mode for a header row and consistent records, or JSON to CSV for an array of objects.",
     sections: [
