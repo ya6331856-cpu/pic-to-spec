@@ -240,6 +240,7 @@ export default function Home() {
         <a className="tool-card" href="/favicon-generator"><b>Favicon Generator</b><small>Create an ICO website icon</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/image-color-picker"><b>Image Color Picker</b><small>Pick HEX and RGB from photos</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/image-color-palette-generator"><b>Image Color Palette Generator</b><small>Extract dominant colors from an image</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/image-transparency-checker"><b>Image Transparency Checker</b><small>Check PNG and WebP transparent pixels</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/base64-image-converter"><b>Base64 Image Converter</b><small>Encode and decode image data</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/url-parser"><b>URL Parser</b><small>Inspect URL parts and query strings</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/json-to-xml-converter"><b>JSON to XML Converter</b><small>Convert JSON data into XML</small><strong>OPEN TOOL →</strong></a>
