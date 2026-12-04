@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ImageToolGuide from "@/components/ImageToolGuide";
 import ImageBatchTools from "@/components/ImageBatchTools";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
@@ -40,6 +41,7 @@ export default function Page() {
         ]}
       />
       <ImageBatchTools mode="exif" />
+      <ImageToolGuide tool="exif-data-viewer-remover" />
     </>
   );
 }
