@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ImageUtilityTool from "@/components/ImageUtilityTool";
 import ToolStructuredData from "@/components/ToolStructuredData";
+import ImageToolGuide from "@/components/ImageToolGuide";
 
 export const metadata: Metadata = {
   title: "Base64 to Image Converter – Image to Base64 Online",
@@ -99,6 +100,7 @@ export default function Page() {
         <h2>Related tools</h2>
         <p><a href="/image-converter">Image converter</a> · <a href="/image-compressor">Image compressor</a> · <a href="/image-color-picker">Image color picker</a> · <a href="/image-resizer">Image resizer</a></p>
       </main>
+      <ImageToolGuide tool="base64-image-converter" />
     </>
   );
 }
