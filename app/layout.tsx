@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
-import PixoGuide from "@/components/PixoGuide";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteHeader />
         <div id="page-content">{children}</div>
         <SiteFooter />
-        <PixoGuide />
         {measurementId ? (
           <>
             <Script

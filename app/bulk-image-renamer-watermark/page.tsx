@@ -105,6 +105,40 @@ export default function Page() {
           <h3>Are the original images changed?</h3>
           <p>No. The tool creates processed copies in a ZIP file. Your selected original files remain unchanged.</p>
         </div>
+        <div className="faq">
+          <h3>In what order are images numbered?</h3>
+          <p>The numbers follow the order in which the browser provides the selected files. Select the images in the order you want when your file picker supports ordering.</p>
+        </div>
+        <div className="faq">
+          <h3>Can I use a transparent watermark image?</h3>
+          <p>This tool adds text, not a separate logo image. It does not provide an image-logo watermark or an editable watermark layer.</p>
+        </div>
+        <div className="faq">
+          <h3>Can I remove the watermark after downloading?</h3>
+          <p>The watermark is baked into the exported pixels, not stored as a removable layer. Keep an unwatermarked original if you may need it later.</p>
+        </div>
+        <div className="faq">
+          <h3>Does the ZIP contain the original images?</h3>
+          <p>The ZIP contains the newly renamed and processed copies. Your selected source files are not modified or replaced.</p>
+        </div>
+        <h2>Understand the filename settings</h2>
+        <p>The prefix becomes the beginning of every output filename. The tool normalizes the prefix into a simple filename-safe form, then adds a hyphen and a sequential number. The starting number controls the first item; the digit setting adds leading zeroes so names sort neatly in file managers. For example, a prefix of <strong>catalog</strong>, a start number of 8 and three digits produces catalog-008, catalog-009 and catalog-010. The images are numbered in the order they are selected by the browser.</p>
+        <p>Use a short prefix that identifies the project, product range or date. Avoid putting private customer information in filenames because filenames may be visible when you share or upload the ZIP.</p>
+        <h2>Watermark placement and appearance</h2>
+        <p>The watermark is drawn directly onto each exported image. You can choose a corner or the center and adjust opacity. A lighter watermark may preserve more of the image underneath, while a strong watermark is easier to see but can cover important details. Preview the first image and choose a position that does not hide faces, product labels, prices or other essential content.</p>
+        <p>A watermark is not a security lock or proof of ownership. Because it becomes part of the pixels, it cannot be switched off as a separate layer in the exported file. A determined editor may still crop or alter it, so do not rely on a visible watermark as your only protection for valuable images.</p>
+        <h2>What happens to image quality and transparency?</h2>
+        <p>The tool redraws each selected image on a browser canvas and exports a new copy in its supported image format before placing it in the ZIP. Re-encoding can change file size or image appearance slightly, especially for JPEG and WebP. Keep the originals and inspect the exported copies before replacing files in a product catalog or publishing workflow. If transparency is important, check the exported PNG or WebP in the application where it will be used.</p>
+        <h2>Common issues and practical fixes</h2>
+        <ul>
+          <li><strong>A file is rejected:</strong> Confirm that it is a valid JPG, PNG or WebP and is below 20MB.</li>
+          <li><strong>The batch does not start:</strong> Select no more than 30 images and check that every image is within the 40-megapixel processing limit.</li>
+          <li><strong>The watermark covers important content:</strong> Move it to another corner or reduce its opacity, then process the batch again.</li>
+          <li><strong>The output looks different:</strong> Canvas re-encoding can affect compression and transparency. Compare the downloaded copy with the original before publishing.</li>
+          <li><strong>The ZIP is not opening:</strong> Wait until processing finishes, then extract the downloaded ZIP with your device's file manager or archive utility.</li>
+        </ul>
+        <h2>Privacy and safe batch workflow</h2>
+        <p>Image decoding, watermark drawing and ZIP creation happen in your browser; the selected images are not sent to a PicToSpec image-processing server. Processing a large batch can use significant device memory, particularly when the images have large pixel dimensions. For a smoother workflow on a phone, try a smaller group first, close unused tabs and keep the original files until you have checked the ZIP.</p>
         <h2>Related image tools</h2>
         <p><a href="/image-compressor">Image compressor</a> · <a href="/image-resizer">Image resizer</a> · <a href="/image-converter">Image converter</a> · <a href="/image-blur-pixelate-tool">Image blur and pixelate tool</a></p>
       </main>

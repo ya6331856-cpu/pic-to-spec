@@ -70,6 +70,34 @@ export default function Page() {
           <li>Transparent pixels are sampled from the image's stored RGB channels; this picker does not report alpha transparency.</li>
           <li>For a brand palette, sample several pixels and compare the results instead of relying on one point.</li>
         </ul>
+        <h2>How pixel sampling works</h2>
+        <p>The picker reads the red, green and blue channel values from the canvas pixel at the point you click or tap. It then displays the same sampled colour in three common formats: HEX, RGB and HSL. This is a single-point sample, not an average of a surrounding area or an automatic extraction of the whole image palette.</p>
+        <p>For performance, the image is prepared on a canvas with its longest side limited to 1800 pixels. If the original image is larger, it is scaled down before sampling. This makes the picker easier to use on large photos, but the selected canvas point may not correspond to a one-to-one original source pixel. Use a smaller crop or source image when you need to inspect a tiny detail.</p>
+        <h2>HEX, RGB and HSL: when to use each</h2>
+        <ul>
+          <li><strong>HEX:</strong> A compact web colour notation such as #2F8A65. It is convenient for CSS, design systems and brand colour notes.</li>
+          <li><strong>RGB:</strong> Three integer channel values from 0 to 255. Use it when a design or graphics tool asks for red, green and blue values.</li>
+          <li><strong>HSL:</strong> Hue, saturation and lightness. It can be easier to reason about when you want to adjust a colour's vividness or brightness while keeping its general hue.</li>
+        </ul>
+        <p>The HEX and RGB values are derived from the same sampled red, green and blue channels. HSL values are calculated from those channels and rounded for display, so small rounding differences are normal when converting the displayed values back and forth.</p>
+        <h2>How to build a small colour palette from a photo</h2>
+        <ol>
+          <li>Load the image for picking and identify the main colour areas.</li>
+          <li>Sample a few representative points, such as a background, a dominant object and an accent detail.</li>
+          <li>Copy the HEX values into your design notes or CSS file.</li>
+          <li>Compare nearby samples if the image contains shadows, gradients or compression artefacts.</li>
+          <li>Check text and background contrast separately before using the colours in an interface.</li>
+        </ol>
+        <h2>Accuracy, transparency and colour limitations</h2>
+        <p>A photograph rarely contains one perfectly uniform colour. Lighting, reflections, shadows, camera processing and image compression can make nearby pixels produce different values. The picker reports the colour represented by the canvas pixel; it does not identify an official brand colour or guarantee a match to a physical print.</p>
+        <p>The current picker reports HEX, RGB and HSL only. It does not expose an alpha value, sample a colour profile such as CMYK, calculate contrast ratios, or average a selected region. Transparent pixels are sampled from the canvas pixel data as RGB values, so this tool does not tell you how transparent the source pixel is.</p>
+        <h2>Common sampling problems</h2>
+        <ul>
+          <li><strong>The sample looks different from the source:</strong> Check that you clicked the intended point. Large images are scaled to fit the sampling canvas, and display colour can vary between screens.</li>
+          <li><strong>Nearby points show different values:</strong> This is normal in photographs, gradients, anti-aliased edges and compressed images.</li>
+          <li><strong>You need a precise colour from a tiny detail:</strong> Crop the source image around that detail first, then load the smaller crop into the picker.</li>
+          <li><strong>You need transparency information:</strong> Use an image editor that exposes the alpha channel; this picker only displays RGB-based colour formats.</li>
+        </ul>
         <h2>Frequently asked questions</h2>
         <div className="faq">
           <h3>Which image formats are supported?</h3>
@@ -86,6 +114,18 @@ export default function Page() {
         <div className="faq">
           <h3>Are my images uploaded to a server?</h3>
           <p>No. The image is loaded and sampled in your browser.</p>
+        </div>
+        <div className="faq">
+          <h3>Does the picker sample the whole image or one point?</h3>
+          <p>It samples one canvas pixel at the point you click or tap. It does not calculate an average colour or automatically generate a palette.</p>
+        </div>
+        <div className="faq">
+          <h3>Does it read the original full-resolution pixel?</h3>
+          <p>The sampling canvas limits the longest image side to 1800 pixels for performance. Larger images are scaled down before sampling, so the canvas point is not always a one-to-one source pixel.</p>
+        </div>
+        <div className="faq">
+          <h3>Can I read transparency or alpha values?</h3>
+          <p>No. The picker shows HEX, RGB and HSL colour values, but it does not display the pixel's alpha transparency.</p>
         </div>
         <h2>Related image tools</h2>
         <p><a href="/image-converter">Image converter</a> · <a href="/image-cropper">Image cropper</a> · <a href="/image-compressor">Image compressor</a> · <a href="/base64-image-converter">Base64 image converter</a></p>
