@@ -3,22 +3,22 @@ import ImageBatchTools from "@/components/ImageBatchTools";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Blur & Pixelate Image Online – Hide Parts of a Photo",
+  title: "Blur Image Online & Pixelate Photo Areas | PicToSpec",
   description:
-    "Blur or pixelate a rectangular area of a JPG, PNG or WebP image. Set the region with percentage coordinates and download the edited image in your browser.",
+    "Manually blur or pixelate one rectangular area in a JPG, PNG or WebP image using percentage coordinates. No automatic face detection or solid redaction mode.",
   alternates: { canonical: "/image-blur-pixelate-tool" },
   openGraph: {
-    title: "Free Image Blur & Pixelate Tool | PicToSpec",
+    title: "Blur Part of an Image or Pixelate a Photo | PicToSpec",
     description:
-      "Apply blur or pixelation to a selected rectangular image region using percentage coordinates. Browser-based image editing.",
+      "Set one rectangular region by percentage coordinates, choose blur or pixelation strength and download the edited JPG, PNG or WebP image.",
     type: "website",
     url: "https://pictospec.com/image-blur-pixelate-tool",
   },
   twitter: {
     card: "summary",
-    title: "Image Blur & Pixelate Tool | PicToSpec",
+    title: "Blur Image Online & Pixelate Image Areas | PicToSpec",
     description:
-      "Blur or pixelate a rectangular region of an image and download the edited result.",
+      "Manually blur a face, number plate or text area, or apply a pixel mosaic to one selected rectangle.",
   },
 };
 
@@ -54,6 +54,18 @@ const faqs = [
   [
     "Are my images uploaded to PicToSpec?",
     "The image effect is processed locally in your browser in this version. The selected image is not sent to a PicToSpec image-processing server.",
+  ],
+  [
+    "Can this tool automatically detect and blur faces?",
+    "No. It does not use automatic face detection. You must position the rectangular region yourself by entering Left, Top, Width and Height percentages so the box covers the area you want to edit.",
+  ],
+  [
+    "Can I blur several separate faces or areas in one operation?",
+    "The tool currently applies one rectangular region per operation. To edit another area, download the result and process that edited image again. Repeated JPG or WebP exports may add compression, so keep the original.",
+  ],
+  [
+    "Can I hide a number plate or private text with a solid black box?",
+    "No. The available effects are Blur and Pixelate; there is no opaque black-box or solid-colour redaction mode. Do not use blur or pixelation as a guarantee that sensitive details are unrecoverable.",
   ],
   [
     "What are the upload and processing limits?",
@@ -98,6 +110,15 @@ export default function ImageBlurPixelatePage() {
           <li>Adjust blur strength or pixel block size, then apply the effect.</li>
           <li>Open and inspect the downloaded image before sharing it.</li>
         </ol>
+
+        <h2>Blur part of an image or pixelate a selected area</h2>
+        <p>
+          To blur a face, address, number plate or text manually, estimate the rectangle that
+          covers the complete area and enter its Left, Top, Width and Height as percentages of
+          the original image. The tool does not find faces automatically and does not provide a
+          brush or draggable selection. Check the full-size downloaded file to make sure the
+          intended detail is covered.
+        </p>
 
         <h2>Blur vs pixelate: what is the difference?</h2>
         <h3>Blur</h3>
@@ -145,7 +166,7 @@ export default function ImageBlurPixelatePage() {
 
         <h2>Tips for a better result</h2>
         <ul>
-          <li>Set the rectangle to cover the entire detail you intend to obscure.</li>
+          <li>Set the rectangle to cover the entire detail you intend to obscure; the tool edits one rectangular region per operation.</li>
           <li>Use a stronger effect when a more visible blur or mosaic appearance is required.</li>
           <li>Check the result at full resolution, not only in a small preview.</li>
           <li>Keep the original image separately in case you need to make another edit.</li>
