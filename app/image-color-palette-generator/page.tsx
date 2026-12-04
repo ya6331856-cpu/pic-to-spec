@@ -40,7 +40,7 @@ export default function ImageColorPaletteGeneratorPage() {
       <p className="kicker">IMAGE COLOR PALETTE EXTRACTOR</p>
       <h2>Extract a Color Palette from Any Image</h2>
       <p className="lead">Use this free image color palette generator to find representative colors in a photo, screenshot, logo or design reference. Choose a JPG, PNG or WebP image and get up to eight color swatches with HEX and RGB codes. Copy individual colors or the full palette for CSS, mood boards and design notes.</p>
-      <a className="seo-cta" href="#top">Generate an image color palette</a>
+      <a className="seo-cta" href="#color-palette-generator">Generate an image color palette</a>
       <h2>How to use the image color palette generator</h2>
       <ol><li>Select a JPG, PNG or WebP image up to 25 MB.</li><li>Wait while your browser prepares and samples the image pixels.</li><li>Review the generated swatches and copy the HEX values you need.</li><li>Use Copy all HEX to copy the complete palette into your design notes or editor.</li></ol>
       <h2>How image color extraction works</h2>
