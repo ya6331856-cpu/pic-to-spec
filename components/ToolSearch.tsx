@@ -6,6 +6,7 @@ const tools = [
   { name: "Image Compressor", href: "/image-compressor", detail: "Reduce image size in KB or MB", aliases: "compress image photo reduce size kb mb" },
   { name: "Compress Image to 50KB", href: "/compress-image-to-50kb", detail: "Prepare an image under 50KB", aliases: "compress image to 50kb 50 kb 20kb 100kb compress image to 100kb 200kb target file size photo size" },
   { name: "Image Resizer", href: "/image-resizer", detail: "Change image width and height", aliases: "resize image dimensions pixels" },
+  { name: "Image DPI Calculator", href: "/image-dpi-calculator", detail: "Calculate print size from image pixels and DPI", aliases: "dpi ppi image resolution print size pixels inches cm photo print dimensions" },
   { name: "Photo for Online Form", href: "/resize-photo-for-online-form", detail: "Resize a photo for application forms", aliases: "online form passport photo application" },
   { name: "Signature Resizer", href: "/signature-resizer", detail: "Resize a signature image", aliases: "signature sign size" },
   { name: "Image Cropper", href: "/image-cropper", detail: "Crop an image by pixel dimensions", aliases: "crop cut image" },
