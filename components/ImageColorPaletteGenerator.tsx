@@ -14,6 +14,8 @@ export default function ImageColorPaletteGenerator() {
 
   async function processFile(file?: File) {
     setError(""); setColors([]); setCopied("");
+    if (preview) URL.revokeObjectURL(preview);
+    setPreview("");
     if (!file) return;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) { setError("Choose a JPG, PNG or WebP image."); return; }
     if (file.size > 25 * 1024 * 1024) { setError("The image must be 25 MB or smaller."); return; }
@@ -51,7 +53,7 @@ export default function ImageColorPaletteGenerator() {
     catch { setError("Clipboard access was blocked. You can select the HEX value and copy it manually."); }
   }
 
-  return <section aria-label="Image color palette generator" style={{maxWidth:860,margin:"28px auto",padding:22,border:"1px solid #dce8df",borderRadius:16,background:"#fff",boxShadow:"0 12px 34px #163a200b",color:"#203329"}}>
+  return <section id="color-palette-generator" aria-label="Image color palette generator" style={{maxWidth:860,margin:"28px auto",padding:22,border:"1px solid #dce8df",borderRadius:16,background:"#fff",boxShadow:"0 12px 34px #163a200b",color:"#203329"}}>
     <p style={{margin:"0 0 16px",color:"#397252",fontSize:12,fontWeight:800,letterSpacing:1.5}}>FREE IMAGE COLOR PALETTE GENERATOR</p>
     <label style={{display:"block",padding:22,border:"2px dashed #b9d2c1",borderRadius:12,textAlign:"center",cursor:"pointer",background:"#f7fbf8"}}>
       <strong>Choose an image to extract its colors</strong>
