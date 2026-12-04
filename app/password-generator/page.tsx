@@ -21,7 +21,7 @@ export default function Page() {
         path="/password-generator"
         name="Strong Random Password Generator"
         description="Generate a unique random password of 8 to 64 characters with selected character groups using the browser Web Crypto API."
-        applicationCategory="SecurityApplication"
+        applicationCategory="UtilitiesApplication"
         features={[
           "Generate passwords from 8 to 64 characters",
           "Select uppercase letters, lowercase letters, numbers and symbols",
