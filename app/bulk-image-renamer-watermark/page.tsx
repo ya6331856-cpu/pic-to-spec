@@ -3,22 +3,22 @@ import ImageBatchTools from "@/components/ImageBatchTools";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Bulk Image Renamer & Watermark Tool – Rename Images Online",
+  title: "Bulk Image Renamer Online – Batch Rename & Watermark",
   description:
-    "Rename up to 30 JPG, PNG and WebP images at once, add an optional text watermark and download the processed images in a ZIP. Free browser-based tool.",
+    "Rename up to 30 JPG, PNG and WebP images with a filename prefix and sequential numbers. Add an optional text watermark, then download the processed copies in a ZIP.",
   alternates: { canonical: "/bulk-image-renamer-watermark" },
   openGraph: {
-    title: "Bulk Image Renamer & Watermark Tool | PicToSpec",
+    title: "Bulk Image Renamer & Text Watermark Tool | PicToSpec",
     description:
-      "Batch rename up to 30 images, add optional text watermarks and download a ZIP without uploading your files.",
+      "Rename multiple JPG, PNG and WebP images with sequential numbering, optionally add adjustable text watermarks and export the processed copies as a ZIP.",
     type: "website",
     url: "https://pictospec.com/bulk-image-renamer-watermark",
   },
   twitter: {
     card: "summary",
-    title: "Bulk Image Renamer & Watermark Tool | PicToSpec",
+    title: "Rename Multiple Images & Add Text Watermarks | PicToSpec",
     description:
-      "Rename multiple JPG, PNG and WebP images and optionally add a text watermark in your browser.",
+      "Batch rename JPG, PNG and WebP files with numbered filenames and optional text watermarks. Download one ZIP archive.",
   },
 };
 
@@ -45,11 +45,12 @@ export default function Page() {
       <ImageBatchTools mode="batch" />
       <main className="seo-page">
         <p className="kicker">BULK IMAGE RENAMER & WATERMARK</p>
-        <h2>Rename multiple images and add a text watermark</h2>
+        <h2>Rename multiple images online and add an optional text watermark</h2>
         <p className="lead">
-          Give a group of images consistent filenames in one batch. Choose a filename prefix,
-          starting number and number format, then optionally place a text watermark on each image.
-          Download the processed copies together in one ZIP file.
+          Use this bulk image renamer to give up to 30 JPG, PNG or WebP photos consistent filenames
+          in one batch. Choose a filename prefix, starting number and digit format, then optionally
+          add a text watermark to each image. Download the renamed and processed copies together
+          in one ZIP file. Files are processed in your browser.
         </p>
         <h2>How to rename images in bulk</h2>
         <ol>
@@ -59,6 +60,15 @@ export default function Page() {
           <li>Leave the watermark field empty if you only want to rename files.</li>
           <li>Choose “Rename images & download ZIP” and extract the downloaded archive.</li>
         </ol>
+        <h2>Rename image files with sequential numbers</h2>
+        <p>
+          A bulk image renamer is useful when camera filenames or product-photo names are difficult
+          to organize. Choose a consistent prefix and a starting counter, then set how many digits
+          the counter should use. For example, a prefix of <strong>product-photo</strong>, a
+          starting number of 1 and three digits produces product-photo-001, product-photo-002 and
+          product-photo-003. The order follows the files selected by the browser.
+        </p>
+
         <h2>How the filename pattern works</h2>
         <p>
           The tool adds a sequential number to your chosen prefix. For example, a prefix of
@@ -81,6 +91,16 @@ export default function Page() {
           <li>Image dimensions: up to 40 megapixels per image.</li>
           <li>Output: a ZIP archive containing the renamed, processed copies.</li>
         </ul>
+        <h2>Prepare descriptive image filenames for a website</h2>
+        <p>
+          A clear filename such as <strong>blue-running-shoes-001.jpg</strong> is easier for people
+          to recognize than a camera name such as <strong>DSC_0042.jpg</strong>. Use short,
+          descriptive words that accurately identify the image, separate words with hyphens and
+          avoid repeating keywords unnaturally. This tool changes filenames only; it does not write
+          image alt text, captions, page titles or metadata, and a filename alone cannot guarantee
+          higher search rankings.
+        </p>
+
         <h2>Privacy and image quality</h2>
         <p>
           Images are processed locally in your browser; the tool does not upload them to PicToSpec.
@@ -120,6 +140,22 @@ export default function Page() {
         <div className="faq">
           <h3>Does the ZIP contain the original images?</h3>
           <p>The ZIP contains the newly renamed and processed copies. Your selected source files are not modified or replaced.</p>
+        </div>
+        <div className="faq">
+          <h3>How do I rename multiple photos with numbers?</h3>
+          <p>Select up to 30 images, enter a filename prefix, choose the first number and set the number of digits. The tool creates sequential names and puts the processed copies into one ZIP archive.</p>
+        </div>
+        <div className="faq">
+          <h3>Can I add a text watermark to several images at once?</h3>
+          <p>Yes. Enter optional watermark text, choose its opacity and select a corner or center position. The same text watermark is drawn onto each image in the selected batch.</p>
+        </div>
+        <div className="faq">
+          <h3>Can I add my logo as an image watermark or use find-and-replace?</h3>
+          <p>No. This tool currently supports text watermarks and prefix-based sequential filenames. It does not upload a separate logo watermark and does not provide suffix or find-and-replace rules.</p>
+        </div>
+        <div className="faq">
+          <h3>Does bulk renaming automatically add SEO alt text?</h3>
+          <p>No. It creates new filenames only. Add useful alt text separately in your website or content management system, and make sure the filename accurately describes the image.</p>
         </div>
         <h2>Understand the filename settings</h2>
         <p>The prefix becomes the beginning of every output filename. The tool normalizes the prefix into a simple filename-safe form, then adds a hyphen and a sequential number. The starting number controls the first item; the digit setting adds leading zeroes so names sort neatly in file managers. For example, a prefix of <strong>catalog</strong>, a start number of 8 and three digits produces catalog-008, catalog-009 and catalog-010. The images are numbered in the order they are selected by the browser.</p>
