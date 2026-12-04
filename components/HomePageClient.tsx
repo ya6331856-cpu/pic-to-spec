@@ -173,6 +173,8 @@ export default function Home() {
       <div className="directory-category" id="image-tools"><h3>Image tools</h3><div className="quick-grid">
         <a className="tool-card" href="/image-compressor"><b>Image Compressor</b><small>Reduce image file size</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/image-resizer"><b>Image Resizer</b><small>Set exact image dimensions</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/image-dpi-calculator"><b>Image DPI Calculator</b><small>Calculate print size from pixels</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/image-aspect-ratio-calculator"><b>Image Aspect Ratio Calculator</b><small>Calculate image proportions and matching dimensions</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/image-cropper"><b>Image Cropper</b><small>Crop images by pixel size</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/image-converter"><b>Image Converter</b><small>Convert JPG, PNG and WebP</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/compress-image-to-50kb"><b>Compress to 50KB</b><small>Meet online form file limits</small><strong>OPEN TOOL →</strong></a>
@@ -184,6 +186,7 @@ export default function Home() {
         <a className="tool-card" href="/pdf-merger"><b>Merge PDF</b><small>Combine PDF documents</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/pdf-splitter"><b>Split PDF</b><small>Extract selected pages</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/jpg-to-pdf"><b>JPG to PDF</b><small>Convert images into PDF</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/text-to-pdf"><b>Text to PDF</b><small>Turn notes and plain text into a multi-page PDF</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/pdf-to-jpg"><b>PDF to JPG / PNG</b><small>Convert PDF pages into images</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/pdf-to-word"><b>PDF to Word</b><small>Convert selectable PDF text to DOCX</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/pdf-to-excel"><b>PDF to Excel</b><small>Extract table-like data to XLSX</small><strong>OPEN TOOL →</strong></a>
@@ -237,6 +240,10 @@ export default function Home() {
         <a className="tool-card" href="/svg-to-png-converter"><b>SVG to PNG / JPG</b><small>Convert vector artwork to images</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/favicon-generator"><b>Favicon Generator</b><small>Create an ICO website icon</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/image-color-picker"><b>Image Color Picker</b><small>Pick HEX and RGB from photos</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/image-color-palette-generator"><b>Image Color Palette Generator</b><small>Extract dominant colors from an image</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/image-transparency-checker"><b>Image Transparency Checker</b><small>Check PNG and WebP transparent pixels</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/color-contrast-checker"><b>Color Contrast Checker</b><small>Test WCAG AA and AAA color contrast</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/pinterest-downloader"><b>Pinterest Image &amp; Video Downloader</b><small>Open Pins and find supported download options</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/base64-image-converter"><b>Base64 Image Converter</b><small>Encode and decode image data</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/url-parser"><b>URL Parser</b><small>Inspect URL parts and query strings</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/json-to-xml-converter"><b>JSON to XML Converter</b><small>Convert JSON data into XML</small><strong>OPEN TOOL →</strong></a>
