@@ -61,7 +61,7 @@ const guides: Record<string, { title: string; intro: string; sections: GuideSect
       ["Can every website accept WebP?", "No. Many modern systems support it, but some older portals and applications require JPG or PNG. Check the destination's file requirements."]
     ],
     related: [["Image Converter","/image-converter"],["Image Compressor","/image-compressor"],["Image Resizer","/image-resizer"]]
-  }
+  },
 
   "image-color-picker": {
     title: "Image Color Picker: HEX, RGB and HSL values explained",
