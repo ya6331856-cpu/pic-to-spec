@@ -39,7 +39,8 @@ export default function PinterestDownloader() {
       <h1 style={{ fontSize: "clamp(32px,6vw,46px)", letterSpacing: -1.5, margin: "10px 0" }}>Pinterest Image &amp; Video Downloader</h1>
       <p style={{ color: "#75847c", lineHeight: 1.7 }}>
         Paste a Pinterest Pin link to open the original Pin and check its available download options.
-        Download availability is controlled by Pinterest and the Pin owner; this helper does not bypass
+        After you paste a valid Pin link, a free button appears to open Pinterest and check the
+        download options available for that Pin. This helper does not fetch media or bypass
         private content, login restrictions or creator download settings.
       </p>
       <section style={{ marginTop: 24, padding: 22, border: "1px solid #dce7df", borderRadius: 14, background: "#fbfdfb" }}>
@@ -55,19 +56,19 @@ export default function PinterestDownloader() {
         <p aria-live="polite" style={{ minHeight: 22, fontSize: 13, color: pinUrl && !valid ? "#a12d2d" : "#63766a" }}>
           {pinUrl ? valid ? "Pinterest Pin link looks valid." : "Enter a Pinterest Pin URL or pin.it short link." : "Paste a link to a public Pin you are allowed to download."}
         </p>
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <a
-            href={valid ? pinUrl.trim() : undefined}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-disabled={!valid}
-            onClick={event => { if (!valid) event.preventDefault(); }}
-            style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "12px 17px", borderRadius: 9, background: valid ? "#176b4b" : "#aab8ae", color: "#fff", textDecoration: "none", fontWeight: 750, pointerEvents: valid ? "auto" : "none" }}
-          >Open Pin on Pinterest ↗</a>
-          <button type="button" onClick={copyLink} disabled={!valid} style={{ padding: "12px 17px", borderRadius: 9, border: "1px solid #cbdccf", background: "#fff", color: "#244b34", fontWeight: 700, cursor: valid ? "pointer" : "not-allowed" }}>
-            {copied ? "Link copied" : "Copy Pin link"}
-          </button>
-        </div>
+        {valid && (
+          <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+            <a
+              href={pinUrl.trim()}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: "12px 17px", borderRadius: 9, background: "#176b4b", color: "#fff", textDecoration: "none", fontWeight: 750 }}
+            >Check Download Options on Pinterest ↗</a>
+            <button type="button" onClick={copyLink} style={{ padding: "12px 17px", borderRadius: 9, border: "1px solid #cbdccf", background: "#fff", color: "#244b34", fontWeight: 700, cursor: "pointer" }}>
+              {copied ? "Link copied" : "Copy Pin link"}
+            </button>
+          </div>
+        )}
       </section>
 
       <section style={{ marginTop: 24, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(230px,1fr))", gap: 14 }}>
