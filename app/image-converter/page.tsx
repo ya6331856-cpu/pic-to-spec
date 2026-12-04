@@ -3,22 +3,22 @@ import ImageWorkspace from "@/components/ImageWorkspace";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Image Converter Online – Convert JPG, PNG & WebP",
+  title: "Free Online Image Converter – JPG, PNG & WebP",
   description:
-    "Convert JPG, PNG and WebP images online. Choose the output format, prepare your image and download it in your browser without sending it to a PicToSpec processing server.",
+    "Convert JPG to PNG, PNG to JPG, JPG to WebP and WebP to JPG online. Choose a supported output format and download your image; processing stays in your browser.",
   alternates: { canonical: "/image-converter" },
   openGraph: {
-    title: "Free Image Converter – JPG, PNG and WebP | PicToSpec",
+    title: "Free Online Image Converter – JPG, PNG & WebP | PicToSpec",
     description:
-      "Change an image between JPG, PNG and WebP formats in your browser. Choose an output format and download the converted image.",
+      "Convert JPG, PNG and WebP images between supported formats in your browser, then download the converted file without server-side image processing.",
     type: "website",
     url: "https://pictospec.com/image-converter",
   },
   twitter: {
     card: "summary",
-    title: "Free Online Image Converter | PicToSpec",
+    title: "JPG, PNG & WebP Image Converter | PicToSpec",
     description:
-      "Convert JPG, PNG and WebP images in your browser and download the chosen format.",
+      "Convert JPG to PNG, PNG to JPG or WebP to JPG and download the new image.",
   },
 };
 
@@ -60,6 +60,18 @@ const faqs = [
     "Image conversion runs locally in your browser in this version. The selected image is not sent to a PicToSpec image-processing server.",
   ],
   [
+    "Can I convert WebP to JPG or PNG?",
+    "Yes. Choose the WebP image, select JPG or PNG as the output format, prepare the conversion and download the result. JPG uses a solid white background when the source contains transparent pixels.",
+  ],
+  [
+    "Can I convert multiple images at once?",
+    "This converter page currently processes one image per operation. Choose and download one converted image, then repeat for another file. The batch compressor is a separate workflow for compressing multiple images.",
+  ],
+  [
+    "Does this image converter support HEIC, GIF or SVG files?",
+    "No. This page currently accepts JPG, PNG and WebP input images and creates JPG, PNG or WebP output. Use a format-specific tool when your source file is HEIC, GIF or SVG.",
+  ],
+  [
     "What are the image processing limits?",
     "The upload control accepts images up to 20 MB. Processing also has a 40-megapixel safety limit to help avoid excessive browser memory use.",
   ],
@@ -88,6 +100,7 @@ export default function ImageConverterPage() {
             "Choose JPG, PNG or WebP output",
             "Keep the original pixel dimensions",
             "Process images locally in the browser",
+            "Convert one JPG, PNG or WebP image per operation",
           ]}
         />
         <p className="kicker">FREE ONLINE IMAGE CONVERTER</p>
@@ -128,6 +141,21 @@ export default function ImageConverterPage() {
           provide compact image files, although the actual size depends on the image and encoding.
           Check compatibility with the destination portal, app or editing software before using it.
         </p>
+
+        <h2>Convert JPG, PNG and WebP images in either direction</h2>
+        <p>
+          The same workspace handles the common conversions below. Select the source image first,
+          then choose the format required by the destination. These are format changes, not separate
+          tools with different upload limits.
+        </p>
+        <ul>
+          <li><b>JPG to PNG:</b> Create a PNG copy when a portal or editor specifically asks for PNG. The source photo's lost detail is not restored.</li>
+          <li><b>PNG to JPG:</b> Create a broadly compatible photo file. Transparent pixels are replaced with a solid white background.</li>
+          <li><b>JPG to WebP:</b> Prepare a WebP image for a website that accepts the format; check the actual output size rather than assuming it will always be smaller.</li>
+          <li><b>WebP to JPG:</b> Make a WebP image usable in a portal or application that accepts JPG but not WebP.</li>
+          <li><b>WebP to PNG:</b> Create a PNG version when a workflow needs that format. Conversion does not create new image detail.</li>
+          <li><b>PNG to WebP:</b> Prepare a WebP version for a site that supports it, while checking that transparency and fine edges look correct.</li>
+        </ul>
 
         <h2>Common image format conversions</h2>
         <ul>

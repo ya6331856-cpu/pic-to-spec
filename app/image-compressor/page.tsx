@@ -3,19 +3,19 @@ import ImageWorkspace from "@/components/ImageWorkspace";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Image Compressor Online – Reduce JPG, PNG & WebP Size",
-  description: "Compress JPG, PNG and WebP images online with a custom KB target. Reduce photo file size in your browser, check the result and download it privately.",
+  title: "Online Image Compressor – Reduce Image Size in KB",
+  description: "Compress JPG, PNG and WebP images online. Set a custom 5–5000 KB maximum for one image, or quality-compress up to 20 smaller images in batch mode.",
   alternates: { canonical: "/image-compressor" },
   openGraph: {
-    title: "Image Compressor Online – Reduce JPG, PNG & WebP | PicToSpec",
-    description: "Choose a maximum file size, compress an image in your browser and download the result. No image upload to PicToSpec.",
+    title: "Online Image Compressor – Reduce File Size | PicToSpec",
+    description: "Set a maximum KB target for one image or use quality-based batch compression for up to 20 smaller JPG, PNG or WebP files. Browser processing only.",
     type: "website",
     url: "https://pictospec.com/image-compressor",
   },
   twitter: {
     card: "summary",
-    title: "Image Compressor Online | PicToSpec",
-    description: "Reduce JPG, PNG and WebP file sizes with a custom KB target in your browser.",
+    title: "Reduce JPG, PNG & WebP Image Size | PicToSpec",
+    description: "Set a custom maximum KB target for one image, or quality-compress a batch of smaller images in your browser.",
   },
 };
 
@@ -27,7 +27,9 @@ const faqs = [
   ["Why is my compressed image still too large?", "Some images contain complex detail or large dimensions. Try a larger target, choose JPG or WebP when accepted, or reduce the image dimensions before compressing."],
   ["Does the compressor change image dimensions?", "It first tries to meet the target at the original dimensions for JPG and WebP. If needed, it reduces dimensions proportionally. Always check the output width and height."],
   ["Are my images uploaded to a server?", "No. In this version, image processing runs locally in your browser. The selected image is not sent to a PicToSpec image-processing server."],
-  ["Is there a maximum image size?", "The upload control accepts images up to 20 MB. Processing also has a 40-megapixel safety limit to help avoid excessive browser memory use."],
+  ["Can I compress multiple images at once?", "Yes. Switch to Batch compressor to add up to 20 JPG, PNG or WebP images, up to 5 MB each. Choose an output format and quality, process the batch and download completed files individually or as a ZIP."],
+  ["Does batch compression let me set an exact KB target for every image?", "No. The batch workspace uses a quality setting and output format; it does not apply the single-image custom KB target. Use Single image mode when you need to set a maximum file size from 5 KB to 5000 KB."],
+  ["Is there a maximum image size?", "Single-image mode accepts files up to 20 MB, subject to the 40-megapixel safety limit. Batch mode accepts up to 20 JPG, PNG or WebP files, 5 MB each; files above 40 megapixels are skipped."],
 ];
 
 export default function ImageCompressorPage() {
@@ -52,6 +54,8 @@ export default function ImageCompressorPage() {
             "Use quick 50 KB, 100 KB, 200 KB and 500 KB presets",
             "Review output file size and pixel dimensions",
             "Process images locally in the browser",
+            "Batch-compress up to 20 JPG, PNG or WebP images at up to 5 MB each",
+            "Download completed batch results individually or as a ZIP",
           ]}
         />
         <p className="kicker">FREE ONLINE IMAGE COMPRESSOR</p>
@@ -71,6 +75,25 @@ export default function ImageCompressorPage() {
           <li>Select <b>Prepare image now</b> and wait for the browser to process it.</li>
           <li>Check the final file size and pixel dimensions, preview the image and download it.</li>
         </ol>
+
+        <h2>Single-image target compression and batch image compression</h2>
+        <h3>Compress one image to a maximum KB size</h3>
+        <p>
+          In Single image mode, enter a maximum from 5 KB to 5000 KB or choose a quick preset.
+          PicToSpec first searches for a suitable JPG or WebP quality while keeping the source
+          dimensions. If quality changes alone cannot meet the limit, it reduces the dimensions
+          proportionally and tries again. The selected number is a maximum target, not a promise
+          that the output will be exactly that many KB.
+        </p>
+        <h3>Compress several images in batch mode</h3>
+        <p>
+          Switch to Batch compressor to process up to 20 JPG, PNG or WebP images in one batch.
+          Batch files must be no larger than 5 MB each, and each image is subject to the 40-megapixel
+          safety limit. Choose an output format and quality, then download finished images one by
+          one or together in a ZIP file. Batch mode is quality-based; it does not set a separate
+          target KB limit for every file. If a compressed result would be larger than its source,
+          the batch tool keeps the original instead.
+        </p>
 
         <h2>Choose the right image format</h2>
         <h3>JPG</h3>
@@ -92,6 +115,7 @@ export default function ImageCompressorPage() {
         <ul>
           <li>Start with the largest file size allowed by the destination instead of choosing an unnecessarily tiny target.</li>
           <li>Use JPG or WebP for photographs when the destination accepts the format.</li>
+          <li>For one file with a strict maximum KB limit, use Single image mode rather than the quality-based batch workspace.</li>
           <li>Reduce pixel dimensions if the image is much larger than the display or upload requires.</li>
           <li>Compare the output with the original, especially around text, edges and fine details.</li>
           <li>Keep the original file until you have confirmed that the compressed version is suitable.</li>

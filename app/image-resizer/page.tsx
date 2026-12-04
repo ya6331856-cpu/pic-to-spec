@@ -3,22 +3,22 @@ import ImageWorkspace from "@/components/ImageWorkspace";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "Image Resizer Online – Resize Photos to Exact Pixels",
+  title: "Free Online Image Resizer – Resize Images in Pixels",
   description:
-    "Resize JPG, PNG and WebP images by pixel width and height. Keep the aspect ratio or set custom dimensions, preview the result and download it in your browser.",
+    "Resize JPG, PNG and WebP images online by entering a custom pixel width and height. Keep the aspect ratio to prevent stretching, preview the dimensions and download.",
   alternates: { canonical: "/image-resizer" },
   openGraph: {
-    title: "Free Image Resizer – Change Photo Dimensions Online | PicToSpec",
+    title: "Free Online Image Resizer – Custom Pixel Size | PicToSpec",
     description:
-      "Set image width and height in pixels, preserve proportions and download a resized image. Browser-based processing.",
+      "Change image width and height in pixels, keep the original proportions or use exact dimensions when distortion is acceptable. Browser-based processing.",
     type: "website",
     url: "https://pictospec.com/image-resizer",
   },
   twitter: {
     card: "summary",
-    title: "Free Image Resizer Online | PicToSpec",
+    title: "Resize JPG, PNG & WebP Images Online | PicToSpec",
     description:
-      "Resize photos to custom pixel dimensions, keep the aspect ratio and download JPG, PNG or WebP.",
+      "Enter custom pixel dimensions, preserve the aspect ratio and download a resized image in JPG, PNG or WebP format.",
   },
 };
 
@@ -54,6 +54,18 @@ const faqs = [
   [
     "Are my images uploaded to PicToSpec?",
     "Image resizing is performed locally in your browser in this version. The selected image is not sent to a PicToSpec image-processing server.",
+  ],
+  [
+    "Can I resize an image to 600 × 600 pixels?",
+    "Yes. Enter 600 for width and 600 for height. Keep aspect ratio enabled to fit the image inside that square without stretching; if the source is not square, one output dimension may be smaller. Turn aspect ratio off only if a stretched image is acceptable.",
+  ],
+  [
+    "Can I resize an image without losing quality?",
+    "Reducing dimensions discards pixels, and the exported JPG or WebP may also use lossy encoding. Start with a high-resolution source, avoid unnecessary enlargement and inspect the result at its intended display size. Resizing cannot restore detail that is missing from the original.",
+  ],
+  [
+    "Should I resize, crop or compress an image?",
+    "Resize when you need a different pixel width or height. Crop when you need to remove part of the picture or change which area is visible. Compress when you need to reduce the file size in KB or MB. These operations solve different problems.",
   ],
   [
     "What are the resizing limits?",
@@ -121,6 +133,19 @@ export default function ImageResizerPage() {
           rather than being stretched into a square.
         </p>
 
+        <h2>Resize an image without stretching it</h2>
+        <p>
+          For normal photos and graphics, keep the aspect ratio option enabled. PicToSpec scales
+          the source image proportionally until it fits inside the requested width and height. The
+          final image can therefore be smaller on one side than the values you entered. This avoids
+          turning a portrait into a wide image or making a face look unnaturally narrow.
+        </p>
+        <p>
+          Turn the aspect ratio option off only when a destination explicitly requires both pixel
+          values and you accept the possibility of distortion. If you need a different composition
+          rather than a stretched image, crop the source to a suitable shape before resizing.
+        </p>
+
         <h2>When should you keep the aspect ratio?</h2>
         <p>
           Keep it enabled for ordinary photographs, product images, screenshots and graphics when
@@ -138,6 +163,14 @@ export default function ImageResizerPage() {
           <li><b>Landscape image:</b> 1200 × 800 pixels has a 3:2 aspect ratio.</li>
           <li><b>Wide banner:</b> 1600 × 600 pixels is a wide layout example.</li>
           <li><b>Portrait image:</b> 600 × 900 pixels has a 2:3 aspect ratio.</li>
+        </ul>
+
+        <h2>Image resizer vs image cropper vs image compressor</h2>
+        <ul>
+          <li><b>Image resizer:</b> Changes the pixel width and height while scaling the full image.</li>
+          <li><b>Image cropper:</b> Removes unwanted edges or selects a smaller area from the source image.</li>
+          <li><b>Image compressor:</b> Reduces the saved file size in KB or MB. It may also reduce pixel dimensions when needed to meet a very small target.</li>
+          <li><b>Image converter:</b> Changes the file format, such as JPG to PNG or WebP, without changing the original pixel dimensions in this tool.</li>
         </ul>
 
         <h2>Image dimensions are not the same as file size</h2>
