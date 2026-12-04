@@ -10,6 +10,7 @@ const tools = [
   { name: "Image Aspect Ratio Calculator", href: "/image-aspect-ratio-calculator", detail: "Calculate image proportions and matching dimensions", aliases: "aspect ratio 16:9 4:3 1:1 9:16 width height ratio resize proportion" },
   { name: "Image Color Palette Generator", href: "/image-color-palette-generator", detail: "Extract dominant HEX and RGB colors from an image", aliases: "image palette extract dominant colors hex rgb photo screenshot brand colors" },
   { name: "Image Transparency Checker", href: "/image-transparency-checker", detail: "Check PNG and WebP alpha transparency", aliases: "png transparent background checker webp alpha channel opacity transparent pixels semi transparent" },
+  { name: "Color Contrast Checker", href: "/color-contrast-checker", detail: "Check WCAG AA and AAA text color contrast", aliases: "wcag color contrast checker hex foreground background text accessibility aa aaa ratio calculator" },
   { name: "Photo for Online Form", href: "/resize-photo-for-online-form", detail: "Resize a photo for application forms", aliases: "online form passport photo application" },
   { name: "Signature Resizer", href: "/signature-resizer", detail: "Resize a signature image", aliases: "signature sign size" },
   { name: "Image Cropper", href: "/image-cropper", detail: "Crop an image by pixel dimensions", aliases: "crop cut image" },
