@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import OCRTool from "@/components/OCRTool";
 import ToolStructuredData from "@/components/ToolStructuredData";
+import ToolKnowledgeGuide from "@/components/ToolKnowledgeGuide";
 
 export const metadata: Metadata = {
   title: "Image to Text Converter (OCR) – Extract Text from Photo",
@@ -41,6 +42,7 @@ export default function Page() {
         ]}
       />
       <OCRTool />
+      <ToolKnowledgeGuide tool="image-to-text" />
     </>
   );
 }
