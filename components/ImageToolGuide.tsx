@@ -61,7 +61,54 @@ const guides: Record<string, { title: string; intro: string; sections: GuideSect
       ["Can every website accept WebP?", "No. Many modern systems support it, but some older portals and applications require JPG or PNG. Check the destination's file requirements."]
     ],
     related: [["Image Converter","/image-converter"],["Image Compressor","/image-compressor"],["Image Resizer","/image-resizer"]]
-  }
+  },
+
+  "image-color-picker": {
+    title: "Image Color Picker: HEX, RGB and HSL values explained",
+    intro: "Sample a point in a JPG, PNG or WebP image and read its colour as HEX, RGB and HSL. This guide explains what each value means, how to sample more reliably and what the browser-based picker does not measure.",
+    sections: [
+      { title: "How to pick a colour from an image", steps: ["Choose a JPG, PNG or WebP image up to 25 MB.", "Wait for the image preview to load in the browser.", "Tap or click the exact point whose colour you want to inspect.", "Read the HEX, RGB and HSL values shown by the picker.", "Use the copy controls for the available colour values and paste them into your design or code."] },
+      { title: "HEX, RGB and HSL: what is the difference?", bullets: ["HEX uses a six-digit hexadecimal code such as #3366CC. The pairs represent red, green and blue channel values.", "RGB describes the red, green and blue channels as decimal values from 0 to 255, for example rgb(51, 102, 204).", "HSL describes hue, saturation and lightness. Hue is an angle from 0 to 360 degrees; saturation and lightness are percentages.", "These are different ways to represent the same sampled colour. They do not describe the colour's meaning or accessibility contrast by themselves."] },
+      { title: "Why the sampled colour may differ from what you expect", bullets: ["JPEG compression can change pixel values and create small colour variations around edges.", "Anti-aliasing blends foreground and background colours along text and curved edges.", "A photo contains natural gradients, shadows and reflections, so nearby pixels can have different values.", "The picker scales images so the longest side is at most 1800 pixels for performance. On larger source images, a sampled canvas point may not map one-to-one to an original full-resolution pixel.", "The tool does not report alpha transparency, generate an average colour or build a full colour palette."] },
+      { title: "Tips for more reliable sampling", steps: ["Zoom in on the image before choosing a point when the target is small.", "Avoid sampling directly on text edges, outlines or boundaries where anti-aliasing blends colours.", "For a flat logo or interface element, sample from the centre of a solid area.", "Take several nearby samples in a photograph if the colour changes gradually.", "Use the copied value in the target design and check it on the actual display or background where it will appear."] },
+      { title: "Colour picking is not an accessibility audit", body: "A HEX or RGB value alone does not tell you whether text is readable. Contrast depends on both foreground and background colours, text size and applicable accessibility criteria. Use a dedicated contrast checker when you need a WCAG contrast ratio; this tool only samples one pixel at a time." }
+    ],
+    faqs: [
+      ["Which image formats can I use?", "The picker accepts JPG, PNG and WebP images up to 25 MB."],
+      ["Does it show HEX, RGB and HSL?", "Yes. It displays HEX, RGB and HSL values for the sampled point. Copy controls are available for HEX and RGB."],
+      ["Does it sample the original full-resolution pixel?", "Not always. The sampling canvas limits the longest image side to 1800 pixels for performance, so large images are scaled before sampling."],
+      ["Can I pick a colour from a transparent pixel?", "The picker does not display the pixel's alpha transparency. It reports colour values without a separate alpha channel readout."],
+      ["Can it create a palette from the whole image?", "No. It samples one point that you click or tap. It does not calculate dominant colours, averages or automatic palettes."],
+      ["Why do two nearby points have different values?", "Photos contain gradients and lighting changes, while compressed images and anti-aliased edges can contain blended pixels. Small differences are normal."],
+      ["Does it upload my image?", "The image is loaded and sampled in your browser; it is not sent to a PicToSpec image-processing server."],
+      ["Can I use the HEX code in CSS?", "Yes. A six-digit HEX value can be used as a CSS colour, for example color: #3366CC;."]
+    ],
+    related: [["Base64 Image Converter","/base64-image-converter"],["Image Converter","/image-converter"],["Image Blur & Pixelate","/image-blur-pixelate-tool"]]
+  },
+  "base64-image-converter": {
+    title: "Base64 Image Converter: encode and decode image data URLs",
+    intro: "Convert a supported image file into a Base64 data URL, or decode a Base64 image data URL back into a downloadable image. Base64 is a text encoding for binary data, not a compression or encryption method.",
+    sections: [
+      { title: "How to convert an image to Base64", steps: ["Choose a PNG, JPG, WebP, GIF or BMP image.", "Let the browser read the selected file and encode its binary data as Base64 text.", "Copy or use the generated data URL where a text-based image reference is accepted.", "Keep the original file as well: the Base64 string is usually larger than the binary image."] },
+      { title: "How to convert Base64 back to an image", steps: ["Copy the complete image data URL from a trusted source.", "Paste it into the decoder input, including the data URL prefix when provided.", "Run the decode action and check that the image preview or output is valid.", "Download the decoded image and verify its format and appearance before using it."] },
+      { title: "What is an image data URL?", body: "A typical data URL looks like data:image/png;base64, followed by the encoded image data. The prefix identifies the media type and encoding, while the Base64 section contains the encoded bytes. A data URL can be embedded in places that accept inline image data, such as some HTML or CSS contexts." },
+      { title: "Base64 size: why the text gets larger", bullets: ["Base64 represents every three input bytes using four text characters, so the encoded payload is typically about one third larger before any surrounding data URL text.", "It does not reduce the image's pixel dimensions or file size.", "Large Base64 strings can increase HTML, CSS, JSON payloads, memory use and page parsing work.", "For normal website images, a separate optimized image file is usually easier to cache and maintain."] },
+      { title: "Security and privacy considerations", body: "Base64 is not encryption: anyone who obtains the string can decode the image. Avoid putting private photos or confidential image data into public pages, public repositories or untrusted services. A data URL is content, not a safe place to store secrets. The PicToSpec conversion runs locally in your browser; do not paste data URLs from sources you do not trust." },
+      { title: "When should you use Base64 images?", bullets: ["Small icons or tiny assets that need to be embedded directly in a document or stylesheet.", "Self-contained HTML demos or email templates where inline images are supported.", "Testing APIs or debugging image payloads in development.", "Avoid using huge Base64 strings for photographs or large graphics when a normal image file is more efficient."] }
+    ],
+    faqs: [
+      ["Does Base64 make an image smaller?", "No. Base64 is an encoding method, not compression. The text output is usually about 33% larger than the original binary data."],
+      ["Is Base64 the same as encryption?", "No. Base64 does not protect or hide information. Anyone can decode it."],
+      ["Which formats are supported?", "PNG, JPG/JPEG, WebP, GIF and BMP are supported for upload and decoding."],
+      ["What does the data:image/png;base64 prefix mean?", "It identifies the content as a PNG image encoded with Base64. Other image types use a different MIME type in the prefix."],
+      ["Can I use Base64 in HTML or CSS?", "Yes, in contexts that accept data URLs. For large images, a separate file is usually better for caching, maintenance and page performance."],
+      ["Why is my decoded image not opening?", "The data URL may be incomplete, have an incorrect MIME prefix, contain invalid Base64 characters or represent a format the browser cannot decode."],
+      ["Are my images uploaded?", "No. The browser reads and encodes the selected file locally; the selected image is not sent to a PicToSpec image-processing server."],
+      ["Can I decode any random Base64 string?", "This tool is intended for supported image data URLs. Plain Base64 text without an image data URL may not contain an image or identify its format."]
+    ],
+    related: [["Image Color Picker","/image-color-picker"],["Image Converter","/image-converter"],["Image Compressor","/image-compressor"]]
+  },
+
 };
 
 export default function ImageToolGuide({ tool }: { tool: keyof typeof guides }) {

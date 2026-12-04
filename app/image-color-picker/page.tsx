@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ImageUtilityTool from "@/components/ImageUtilityTool";
 import ToolStructuredData from "@/components/ToolStructuredData";
+import ImageToolGuide from "@/components/ImageToolGuide";
 
 export const metadata: Metadata = {
   title: "Image Color Picker – Get HEX, RGB & HSL from a Photo",
@@ -130,6 +131,7 @@ export default function Page() {
         <h2>Related image tools</h2>
         <p><a href="/image-converter">Image converter</a> · <a href="/image-cropper">Image cropper</a> · <a href="/image-compressor">Image compressor</a> · <a href="/base64-image-converter">Base64 image converter</a></p>
       </main>
+      <ImageToolGuide tool="image-color-picker" />
     </>
   );
 }
