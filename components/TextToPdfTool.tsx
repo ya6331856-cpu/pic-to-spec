@@ -21,7 +21,7 @@ export default function TextToPdfTool() {
   }
 
   const previewStyle = {
-    fontSize: `${fontSize}px`,
+    fontSize: `${(Number(fontSize) * 4 / 3).toFixed(2)}px`,
     lineHeight,
     whiteSpace: "pre-wrap" as const,
     overflowWrap: "anywhere" as const,
