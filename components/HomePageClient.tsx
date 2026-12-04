@@ -242,6 +242,7 @@ export default function Home() {
         <a className="tool-card" href="/image-color-palette-generator"><b>Image Color Palette Generator</b><small>Extract dominant colors from an image</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/image-transparency-checker"><b>Image Transparency Checker</b><small>Check PNG and WebP transparent pixels</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/color-contrast-checker"><b>Color Contrast Checker</b><small>Test WCAG AA and AAA color contrast</small><strong>OPEN TOOL →</strong></a>
+        <a className="tool-card" href="/pinterest-downloader"><b>Pinterest Image &amp; Video Downloader</b><small>Open Pins and find supported download options</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/base64-image-converter"><b>Base64 Image Converter</b><small>Encode and decode image data</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/url-parser"><b>URL Parser</b><small>Inspect URL parts and query strings</small><strong>OPEN TOOL →</strong></a>
         <a className="tool-card" href="/json-to-xml-converter"><b>JSON to XML Converter</b><small>Convert JSON data into XML</small><strong>OPEN TOOL →</strong></a>
