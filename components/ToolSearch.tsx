@@ -20,6 +20,7 @@ const tools = [
   { name: "Merge PDF", href: "/pdf-merger", detail: "Combine multiple PDF files", aliases: "merge pdf join combine pdfs" },
   { name: "Split PDF", href: "/pdf-splitter", detail: "Extract pages from a PDF", aliases: "split pdf extract pages separate" },
   { name: "JPG to PDF", href: "/jpg-to-pdf", detail: "Turn images into an A4 PDF", aliases: "image to pdf png to pdf convert pdf" },
+  { name: "Text to PDF Converter", href: "/text-to-pdf", detail: "Format text and save it as a multi-page PDF", aliases: "text to pdf txt to pdf convert notes document plain text pdf maker print save as pdf" },
   { name: "GST Calculator", href: "/gst-calculator", detail: "Calculate GST and final price", aliases: "gst tax 5 12 18 28 percent" },
   { name: "EMI Calculator", href: "/emi-calculator", detail: "Estimate monthly loan EMI", aliases: "emi loan monthly payment interest" },
   { name: "Percentage Calculator", href: "/percentage-calculator", detail: "Calculate percentage values", aliases: "percent percentage %" },
