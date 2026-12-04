@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import ImageToolGuide from "@/components/ImageToolGuide";
 import ImageWorkspace from "@/components/ImageWorkspace";
-import ImageToolGuide from "@/components/ImageToolGuide";
 export const metadata: Metadata = { title: "JPG to WebP Converter Online — Convert Images in Browser", description: "Convert JPG images to WebP in your browser without uploading files. Learn when WebP is useful and check format compatibility before conversion.", alternates: { canonical: "/jpg-to-webp" } };
 export default function ConvertGuide() {
  const schema={"@context":"https://schema.org","@type":"WebPage","name":"JPG to WebP Converter"};
