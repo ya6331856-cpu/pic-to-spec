@@ -4,14 +4,14 @@ import ImageBatchTools from "@/components/ImageBatchTools";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
 export const metadata: Metadata = {
-  title: "EXIF Data Viewer & Remover – View Photo Metadata Online",
+  title: "EXIF Data Viewer & Remover – View and Clean Photo Metadata",
   description:
-    "View common camera and date EXIF fields in JPEG photos, or re-encode JPG, PNG and WebP images to remove supported metadata. Free browser-based tool.",
+    "View common EXIF data in JPEG photos, including camera and date fields. Re-encode JPG, PNG or WebP images to remove metadata supported by browser canvas.",
   alternates: { canonical: "/exif-data-viewer-remover" },
   openGraph: {
-    title: "EXIF Data Viewer & Metadata Remover | PicToSpec",
+    title: "EXIF Data Viewer & Photo Metadata Remover | PicToSpec",
     description:
-      "Inspect common JPEG EXIF details and download a re-encoded image with supported metadata removed.",
+      "Inspect common JPEG EXIF details and create a re-encoded image with supported metadata removed, directly in your browser.",
     type: "website",
     url: "https://pictospec.com/exif-data-viewer-remover",
   },
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     card: "summary",
     title: "EXIF Data Viewer & Remover | PicToSpec",
     description:
-      "View common JPEG EXIF fields or re-encode JPG, PNG and WebP images to remove supported metadata.",
+      "Check common JPEG camera and date metadata, then re-encode an image to remove metadata supported by browser canvas.",
   },
 };
 
@@ -28,7 +28,7 @@ export default function Page() {
     <>
       <ToolStructuredData
         path="/exif-data-viewer-remover"
-        name="EXIF Data Viewer and Metadata Remover"
+        name="EXIF Data Viewer and Photo Metadata Remover"
         description="Inspect common camera and date EXIF fields in JPEG images and re-encode JPG, PNG and WebP images in the browser to remove metadata supported by browser canvas."
         applicationCategory="UtilitiesApplication"
         features={[
