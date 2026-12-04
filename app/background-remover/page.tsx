@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ImageToolGuide from "@/components/ImageToolGuide";
 import BackgroundRemoverTool from "@/components/BackgroundRemoverTool";
 import ToolStructuredData from "@/components/ToolStructuredData";
 
@@ -40,6 +41,7 @@ export default function Page() {
         ]}
       />
       <BackgroundRemoverTool />
+      <ImageToolGuide tool="background-remover" />
     </>
   );
 }
