@@ -51,34 +51,9 @@ const faqs: Faq[] = [
   },
 ];
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://pictospec.com/base64-encoder-decoder#webpage",
-  url: "https://pictospec.com/base64-encoder-decoder",
-  name: "Base64 Encoder and Decoder: UTF-8 Text Conversion",
-  description:
-    "A practical guide to encoding UTF-8 text as standard Base64 and decoding Base64 text, including Unicode support, padding, common errors, security and limitations.",
-  inLanguage: "en",
-  isPartOf: { "@id": "https://pictospec.com/#website" },
-  breadcrumb: {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://pictospec.com/" },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Base64 Encoder and Decoder",
-        item: "https://pictospec.com/base64-encoder-decoder",
-      },
-    ],
-  },
-};
-
 export default function Base64EncoderDecoderGuide() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <section className="seo-page">
         <nav aria-label="Breadcrumb">
           <a href="/">Home</a> <span aria-hidden="true">›</span>{" "}
@@ -298,6 +273,11 @@ export default function Base64EncoderDecoderGuide() {
 
         <section>
           <h2>10. Common errors and how to fix them</h2>
+          <h3>Nothing appears after converting</h3>
+          <p>
+            The result area appears only when the converted output contains text. If the input is
+            empty, there is no visible result to show. Add text before selecting Convert.
+          </p>
           <h3>Invalid Base64 characters</h3>
           <p>
             Standard Base64 uses letters, digits, plus, slash and optional padding. Check for
