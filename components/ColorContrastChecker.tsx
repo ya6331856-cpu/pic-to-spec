@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import type { CSSProperties } from "react";
 
 function parseHex(input: string): [number, number, number] | null {
   let value = input.trim().replace(/^#/, "");
@@ -47,7 +48,7 @@ export default function ColorContrastChecker() {
     setBackground(foreground);
   }
 
-  const fieldStyle: React.CSSProperties = { width: "100%", boxSizing: "border-box", border: "1px solid #cbdccf", borderRadius: 8, padding: "11px 12px", fontSize: 16, color: "#203329", background: "#fff" };
+  const fieldStyle: CSSProperties = { width: "100%", boxSizing: "border-box", border: "1px solid #cbdccf", borderRadius: 8, padding: "11px 12px", fontSize: 16, color: "#203329", background: "#fff" };
   const buttonStyle: React.CSSProperties = { border: "1px solid #cbdccf", borderRadius: 8, padding: "9px 12px", background: "#fff", color: "#244b34", fontWeight: 700, cursor: "pointer" };
 
   return (
