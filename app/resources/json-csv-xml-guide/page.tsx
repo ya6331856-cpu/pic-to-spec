@@ -111,6 +111,79 @@ export default function DataFormatsGuidePage() {
         <li><a href="/xml-to-json-converter">XML to JSON Converter</a> — convert XML data into JSON.</li>
       </ul>
 
+
+      <h2>Understand the data shape before converting</h2>
+      <p>
+        The safest format depends on whether your records are flat, nested or document-oriented.
+        A customer list with one row per customer is naturally tabular. An API response containing
+        addresses, orders and arrays of products is nested. A document with named elements,
+        attributes and namespaces may rely on XML-specific structure. Decide what one output row
+        should represent before flattening nested data.
+      </p>
+      <h2>Data types and values can change during conversion</h2>
+      <p>
+        CSV cells are text fields governed by a delimiter and quoting convention; CSV itself does
+        not declare a universal data type for each column. A value such as <code>00123</code>
+        might be a postal code or identifier, not the number 123. Dates, decimal separators,
+        leading zeros, empty strings and null values need deliberate handling when moving between
+        formats. Open exported data in a text editor as well as a spreadsheet when exact values
+        matter.
+      </p>
+      <h2>CSV quoting, delimiters and encoding</h2>
+      <p>
+        A CSV field may contain a comma, quotation mark or line break. Correct CSV writers quote
+        fields when needed and escape embedded quotation marks according to the chosen dialect.
+        Not every application uses a comma: some regional spreadsheet settings use a semicolon
+        or another delimiter. Text encoding also matters when files contain accented characters
+        or non-Latin scripts. If columns appear in one cell or characters look corrupted, check
+        the delimiter and encoding selected by the importing application.
+      </p>
+      <h2>Nested JSON and XML do not always fit into a flat table</h2>
+      <p>
+        Consider an order with several line items. A CSV export must decide whether to create one
+        row per order, one row per line item, or repeat order fields across several rows. A
+        nested XML element may become a column, a repeated row or a separate related table.
+        Different choices can produce different row counts and may lose relationships if the
+        mapping is not documented. Review the conversion rules before using the result for
+        reporting or database imports.
+      </p>
+      <h2>Validation checklist before sharing or importing data</h2>
+      <ol>
+        <li>Check that the source file is complete and uses the expected encoding.</li>
+        <li>Validate JSON syntax or XML well-formedness before conversion.</li>
+        <li>Confirm the CSV delimiter, header row and quoting rules.</li>
+        <li>Check row counts and compare a few records against the source.</li>
+        <li>Verify identifiers with leading zeros, dates, decimals, nulls and empty values.</li>
+        <li>Inspect repeated or nested records to confirm relationships were not flattened incorrectly.</li>
+        <li>Test the output in the exact application or API that will consume it.</li>
+      </ol>
+      <h2>Common conversion problems</h2>
+      <h3>CSV opens with every value in one column</h3>
+      <p>The spreadsheet may expect a different delimiter. Use its import wizard and choose the delimiter used by the file instead of opening it with automatic detection.</p>
+      <h3>Leading zeros disappear</h3>
+      <p>The spreadsheet may interpret an identifier as a number. Import that column as text and preserve the original source value.</p>
+      <h3>JSON conversion fails</h3>
+      <p>Check for missing commas, unquoted property names, single-quoted strings, trailing commas and comments. Standard JSON requires double-quoted strings and does not permit comments.</p>
+      <h3>XML data is missing from a CSV export</h3>
+      <p>Look for attributes, namespaces, repeated child elements and nested structures. A flat table requires mapping decisions; not every XML feature has a direct CSV equivalent.</p>
+      <h3>Characters look incorrect</h3>
+      <p>Check the file encoding and the import settings of the receiving program. Re-exporting with a suitable Unicode encoding may solve the issue, but verify the data rather than guessing.</p>
+      <h2>Security and privacy when handling data</h2>
+      <p>
+        Data files can contain personal information, credentials or business records. Remove
+        unnecessary sensitive fields before sharing, use trusted destinations, and check the
+        privacy practices of any service receiving the file. Do not treat a successful conversion
+        as proof that the output is safe to publish.
+      </p>
+      <h2>Choose the next step</h2>
+      <ul>
+        <li>Use <a href="/json-formatter">JSON Formatter</a> to make JSON easier to read and check its syntax.</li>
+        <li>Use <a href="/json-validator">JSON Validator</a> to identify invalid JSON.</li>
+        <li>Use <a href="/csv-json-converter">CSV to JSON</a> when each CSV record should become a JSON record.</li>
+        <li>Use <a href="/json-to-csv-converter">JSON to CSV</a> when the source records can be represented as rows and columns.</li>
+        <li>Use <a href="/xml-to-csv-converter">XML to CSV</a> when you have decided how nested XML records should map to rows.</li>
+      </ul>
+
       <h2>Frequently asked questions</h2>
       <h3>Is JSON better than CSV?</h3>
       <p>Neither is universally better. JSON is more suitable for nested structured data, while CSV is simpler for flat tables and spreadsheet workflows.</p>
