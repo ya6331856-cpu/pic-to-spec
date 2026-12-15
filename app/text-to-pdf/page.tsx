@@ -94,6 +94,88 @@ export default function TextToPdfPage() {
           system. PicToSpec does not need your notes to be uploaded to a server for this workflow.
           The final PDF is saved through the print destination you choose.
         </p>
+
+        <h2>What this converter creates — and what it does not</h2>
+        <p>
+          This tool turns text entered in the editor into a printable document. It uses the
+          browser's print layout and the device's Save as PDF destination; it does not generate
+          a fully designed word-processing file. It is a good fit for notes, simple letters,
+          checklists, study material, instructions and text copied from another app.
+        </p>
+        <p>
+          It is not a DOCX converter, PDF editor, OCR tool or page-layout application. It does
+          not import a TXT file directly: open that file in a text editor, copy its contents and
+          paste them into the editor. It also does not add images, tables, headers, footers,
+          page numbers, hyperlinks or custom page templates.
+        </p>
+        <h2>How the PDF is produced</h2>
+        <ol>
+          <li>The text editor stores the content in the page while you type or paste.</li>
+          <li>The preview displays the title and text using your selected font size and line spacing.</li>
+          <li>When you select Print / Save as PDF, the browser opens its print interface.</li>
+          <li>The print stylesheet sets an A4 page with margins and hides the editing controls.</li>
+          <li>Your browser or operating system creates the PDF when you choose Save as PDF.</li>
+        </ol>
+        <p>
+          Because the final file is created by the browser's print system, the exact dialog and
+          available destinations depend on your device, browser and installed print service.
+          Check the print preview before saving.
+        </p>
+        <h2>How to get a clean result</h2>
+        <ul>
+          <li>Use a short, clear title and turn off Show title if the text already begins with its own heading.</li>
+          <li>Use 10–12 pt for dense notes; choose 14–18 pt when readability is more important than fitting text on fewer pages.</li>
+          <li>Use normal line spacing for everyday documents and wider spacing when readers need room to annotate.</li>
+          <li>Keep paragraphs separated with blank lines. The editor preserves line breaks and paragraph spacing as entered.</li>
+          <li>Preview long documents from beginning to end, especially where a heading or important list item may fall near a page boundary.</li>
+          <li>For Hindi or another script, check that the characters appear correctly in the preview and in the saved PDF. Font availability depends on the device.</li>
+        </ul>
+        <h2>Phone and desktop instructions</h2>
+        <p>
+          On Android, tap Print / Save as PDF. In the system print screen, open the printer or
+          destination selector and choose Save as PDF when available, then save the file to the
+          folder you want. If the print screen does not appear, check whether the browser and
+          Android print service are enabled or try another modern browser.
+        </p>
+        <p>
+          On a desktop browser, choose Save as PDF in the destination menu, review paper size and
+          margins, then save. The page is configured for A4; a browser or system dialog may offer
+          additional paper and scale controls.
+        </p>
+        <h2>Limitations to check before using it</h2>
+        <ul>
+          <li><strong>Formatting:</strong> the tool focuses on plain text, a title, font size and line spacing. It does not preserve rich formatting copied from Word or a website.</li>
+          <li><strong>Page layout:</strong> page breaks are handled by the browser. There is no manual page-break editor or precise control over headers and footers.</li>
+          <li><strong>Tables and columns:</strong> plain text is not converted into structured tables. Use a document editor when the layout depends on columns, grids or complex tables.</li>
+          <li><strong>Images:</strong> pasted text is the input; images and embedded media are not part of this workflow.</li>
+          <li><strong>Fonts:</strong> output depends on fonts available to the browser and operating system. Rare symbols or scripts may render differently across devices.</li>
+          <li><strong>Print settings:</strong> browser margins, scale, paper selection and system print services can affect the final file.</li>
+        </ul>
+        <h2>Troubleshooting</h2>
+        <h3>The Save as PDF option is missing</h3>
+        <p>Open the print destination or printer selector and look for Save as PDF. On Android, check the system print service. If the option is still unavailable, try a different supported browser or device.</p>
+        <h3>The PDF is blank or the text is cut off</h3>
+        <p>Return to the print preview, confirm the text is visible, and check the selected destination, paper size, scale and margins. Very long unbroken strings can be difficult to lay out; add spaces or line breaks where appropriate.</p>
+        <h3>Hindi characters or symbols look incorrect</h3>
+        <p>Check the browser preview first. If characters are missing there, the device may not have a suitable font. Try a device with the required language fonts and verify the saved PDF before sharing it.</p>
+        <h3>The PDF has more pages than expected</h3>
+        <p>Reduce the font size or line spacing, shorten repeated blank lines, or review the print scale. A larger font improves readability but naturally uses more pages.</p>
+        <h2>Privacy and handling sensitive text</h2>
+        <p>
+          The converter renders your entered text in the browser and invokes the device's print
+          workflow; the tool does not upload the text to a PicToSpec conversion server. Your
+          browser, operating system, extensions or selected print destination may have their own
+          data handling. Avoid printing confidential information on a shared device, and remove
+          saved files from shared folders when they are no longer needed.
+        </p>
+        <h2>When to use a different tool</h2>
+        <ul>
+          <li>For editable Word documents, use <a href="/pdf-to-word">PDF to Word</a> only when your source is a PDF.</li>
+          <li>For images that need to become a PDF, use <a href="/jpg-to-pdf">JPG to PDF</a>.</li>
+          <li>For combining existing PDF files, use <a href="/pdf-merger">PDF Merger</a>.</li>
+          <li>For counting words before exporting notes, use <a href="/word-counter">Word Counter</a>.</li>
+        </ul>
+
         <h2>Frequently asked questions</h2>
         {faqs.map(([question, answer]) => (
           <section className="faq" key={question}>
