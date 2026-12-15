@@ -127,6 +127,79 @@ export default function ImageFormatGuidePage() {
         checked that the converted image looks correct and works in the destination website or app.
       </p>
 
+
+      <h2>How image compression works</h2>
+      <p>
+        An image format describes how pixel or vector information is encoded. Compression is a
+        separate part of that process. Lossy compression discards some image information to
+        reduce file size; lossless compression preserves the encoded image data. The same format
+        can offer different compression behaviour, so the extension alone does not tell you the
+        final file size or visual quality.
+      </p>
+      <h2>Lossy vs lossless: the practical difference</h2>
+      <ul>
+        <li><strong>Lossy:</strong> useful for photographs and complex gradients where a carefully chosen quality setting can reduce file size with limited visible change. Repeated lossy re-encoding can introduce additional artefacts.</li>
+        <li><strong>Lossless:</strong> useful for screenshots, diagrams, text-heavy graphics and assets that must retain exact pixel values. The resulting file may be larger, especially for photographs.</li>
+      </ul>
+      <p>
+        Keep an untouched original. Compare the converted image at its intended display size and
+        also zoom in on edges, small text, gradients and transparent areas before publishing it.
+      </p>
+      <h2>Transparency, animation and vector artwork</h2>
+      <p>
+        Transparency matters for logos, overlays and product graphics placed on different
+        backgrounds. PNG and WebP can represent transparency; JPEG cannot. GIF supports a limited
+        palette and simple transparency, which is one reason it is usually a poor choice for
+        detailed photographs. SVG is vector markup rather than a grid of pixels, so it can scale
+        cleanly for supported artwork, but it should only be accepted from trusted sources.
+      </p>
+      <h2>Why a conversion can make a file larger</h2>
+      <p>
+        A format change is not automatically a compression operation. A small, optimized JPEG
+        may become larger when saved as PNG because PNG preserves pixel data without the same
+        lossy photo compression. A simple flat graphic may behave differently. Image dimensions,
+        colour detail, transparency, metadata and encoder settings all influence the result.
+      </p>
+      <h2>Website image workflow</h2>
+      <ol>
+        <li>Start with the highest-quality original available.</li>
+        <li>Resize it to the largest dimensions actually needed in the page layout.</li>
+        <li>Choose a format supported by your website platform and target browsers.</li>
+        <li>Compress a copy and compare both file size and visual quality.</li>
+        <li>Keep meaningful alternative text and do not rely on the filename as a substitute.</li>
+        <li>Test the image on mobile and desktop, including high-density displays where detail matters.</li>
+      </ol>
+      <h2>Common mistakes</h2>
+      <ul>
+        <li>Converting a transparent logo to JPEG and getting an unwanted solid background.</li>
+        <li>Saving a screenshot as a low-quality JPEG and making small text blurry.</li>
+        <li>Using a very large source image when the page only displays a small thumbnail.</li>
+        <li>Assuming WebP or another modern format is accepted by every legacy upload portal.</li>
+        <li>Repeatedly converting an already compressed image instead of returning to the original.</li>
+        <li>Renaming a file extension without actually converting the image data.</li>
+      </ul>
+      <h2>Format choice by task</h2>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Task</th><th>Starting choice</th><th>What to verify</th></tr></thead>
+          <tbody>
+            <tr><td>Camera photograph</td><td>JPG or WebP</td><td>Fine detail, compression artefacts and upload compatibility</td></tr>
+            <tr><td>Transparent logo</td><td>PNG, WebP or trusted SVG</td><td>Transparent edges and background behaviour</td></tr>
+            <tr><td>Screenshot with text</td><td>PNG</td><td>Sharp text and exact dimensions</td></tr>
+            <tr><td>Simple animated graphic</td><td>GIF or animated WebP</td><td>Animation support, palette and file size</td></tr>
+            <tr><td>Icon or scalable diagram</td><td>SVG</td><td>Trusted source and destination support</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>How to check an image after conversion</h2>
+      <p>
+        Confirm the file opens, the extension matches the actual format, the pixel dimensions
+        meet the destination requirements and transparency has not been lost. Compare the file
+        size with the original and inspect the image at its expected display size. If an upload
+        service rejects the file, check its accepted formats and maximum dimensions rather than
+        repeatedly changing the filename.
+      </p>
+
       <h2>Frequently asked questions</h2>
       <h3>Is JPG or PNG better for photos?</h3>
       <p>JPG is usually a practical choice for photographs when a smaller file is important. PNG is useful when you need lossless image data or transparency, but photo files can be larger.</p>
